@@ -60,6 +60,30 @@ strata present: 8/8 (all=True), max depth <depth>, connected foundations→appli
 A cycle, a dangling prerequisite, or a non-foundational root makes this script raise —
 the DAG never silently degrades.
 
+### Find a route into the noisy-sensor exercise
+
+Use the same validated graph to see the learning objective and direct
+prerequisites for `vm_bayes_worked`. This command reads the assembled graph in
+memory. It needs neither a SkillTree login nor any generated files.
+
+```bash
+uv run --locked python - <<'PY'
+from src.curriculum.catalog import build_curriculum
+
+graph = build_curriculum()
+target = graph.get_skill("vm_bayes_worked")
+print(target.objective)
+for skill in graph.topological_order():
+    if skill.skill_id in target.prerequisites:
+        print(f"{skill.skill_id}: {skill.objective}")
+PY
+```
+
+Look up the printed prerequisites first. Then try the
+[GNN perception lab](https://github.com/ActiveInferenceInstitute/courses/blob/48654478b395ccbdfaec932bedb4fdec40a84c59/course_development/gnn/01_gnn_syntax/lab.md#part-3-compute-the-perception-update)
+as a separate worked example. Explain how the same prior can yield different
+posterior confidence for two observations from an asymmetric sensor.
+
 ## 2. Run the kernels and render figures
 
 ```bash
