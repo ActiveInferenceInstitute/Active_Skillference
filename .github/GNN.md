@@ -2,8 +2,8 @@
 
 `gnn conformance (pinned)` is defined in `.github/workflows/gates.yml` as the
 `gnn-conformance` job and reads `gnn/upstream.json` (schema `gnn-importer-pin/v1`), which
-pins `ActiveInferenceInstitute/Generalized_Notation_Notation` at `v5.2.0`
-(`4a7cccce6d4d7cb483f00323ec5cdd79300f3464`). The job's only gate step is
+pins `ActiveInferenceInstitute/Generalized_Notation_Notation` at `v5.2.1`
+(`c0becd6aa1bf55e5b865c2fb96ae121232f2c6ca`). The job's only gate step is
 `./gates.sh gnn`, the same arm a contributor runs locally.
 
 The job fetches that commit into its own checkout, then runs `./gates.sh gnn`, which is
