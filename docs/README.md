@@ -5,6 +5,9 @@
 
 **Quick Reference:** [Quickstart](guides/quickstart.md) | [Gates](validation/gates.md) | [Gate Metrics](validation/gate_metrics.md) | [Documentation Index](documentation-index.md) | [Learner Dashboard](architecture/learner_dashboard.md) | [Architecture](architecture/architecture.md) | [Active TODO Details](todo/) | [Scholarship](validation/scholarship_coverage.md) | [Learner Pilot](pilot/) | [IP/License](publication/ip_license_status.md) | [Publication Readiness](publication/publication_readiness.md) | [Release Inventory](publication/release_readiness_inventory.md) | [Curriculum Audit](validation/curriculum_expert_audit.md) | [Agent Instructions](guides/agent_instructions.md) | [Testing](validation/testing_philosophy.md) | [Rendering](publication/rendering_pipeline.md) | [Style](reference/style_guide.md) | [Syntax](reference/syntax_guide.md) | [Index](AGENTS.md)
 
+For the paper's source files and build sequence, see the
+[manuscript authoring and render guide](manuscript/README.md).
+
 ## Purpose
 
 The `docs/` directory contains the behavioral and architectural rules that govern work
@@ -60,8 +63,11 @@ step and what to do if it stops:
 ```
 
 The live path needs a running Docker daemon because SkillTree owns quizzes, completion,
-points, and ranking. The offline path needs neither Docker nor a network and still serves
-the curriculum explorer, generated lesson records, dependency graph, and artifact browser.
+points, and ranking. The artifact-only path skips Docker and serves the curriculum
+explorer, generated lesson records, dependency graph, and artifact browser. Startup
+still runs `uv sync`, which can download missing packages.
+[Prepare for offline use](guides/quickstart.md#prepare-for-offline-use)
+
 Individual pipeline commands are listed under Verification Commands below and in
 [`quickstart.md`](guides/quickstart.md).
 

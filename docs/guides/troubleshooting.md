@@ -119,10 +119,10 @@ During the template render pipeline, `scripts/seed_skilltree.py` may instead pri
 intentional skip for offline rendering. `run_skilltree.sh` is a requested live bring-up,
 so it still fails if Docker or the SkillTree service is absent.
 
-**Scope.** Only the live proof needs Docker. When `docker info` cannot reach the
-Docker/Colima daemon, the live path is unavailable, but the build, validation, provenance
-gate, dashboard artifact check, and the `output/data/skilltree_project.json` export all run
-fully offline.
+**Scope.** Only the live proof needs Docker. With a prepared Python environment,
+the build, validation, provenance gate, dashboard artifact check, and
+`output/data/skilltree_project.json` export run locally. Startup can download
+missing Python dependencies. [Prepare for offline use](quickstart.md#prepare-for-offline-use)
 
 **Fix / alternatives.**
 
