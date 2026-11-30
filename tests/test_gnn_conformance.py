@@ -53,8 +53,8 @@ REQUIRED_SECTIONS = (
 
 CANONICAL_PIN = {
     "repository": "ActiveInferenceInstitute/Generalized_Notation_Notation",
-    "tag": "v5.2.1",
-    "commit": "c0becd6aa1bf55e5b865c2fb96ae121232f2c6ca",
+    "tag": "v5.4.0",
+    "commit": "e2bba8ae2bb5c656558a59cfa5927229f3f4e436",
 }
 
 
