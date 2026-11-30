@@ -156,13 +156,16 @@ def content_project():
 def pdf_bytes():
     """Build a structurally valid one-page PDF, not a copied historical output."""
 
-    def make(text="Fixture image"):
+    def make(text="Fixture image", *, height=200):
         escaped = text.replace("\\", "\\\\").replace("(", "\\(").replace(")", "\\)")
         stream = f"BT /F1 18 Tf 20 120 Td ({escaped}) Tj ET\n".encode("ascii")
         objects = [
             b"<< /Type /Catalog /Pages 2 0 R >>",
             b"<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
-            b"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 300 200] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>",
+            f"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 300 {height}]"
+            " /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>".encode(
+                "ascii"
+            ),
             b"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>",
             b"<< /Length "
             + str(len(stream)).encode("ascii")
@@ -196,6 +199,9 @@ def pdf_project(tmp_path, pdf_bytes):
     """Create disposable source inputs and observe their real local Git revision."""
     import os
     import subprocess
+    from pathlib import Path
+
+    import yaml
 
     from src.manuscript.pdf_receipt import PDF_NAME, add_pdf_assets, capture_pdf_inputs
 
@@ -207,20 +213,40 @@ def pdf_project(tmp_path, pdf_bytes):
     assets_dir = hydrated / "assets"
     assets_dir.mkdir()
     assets = [assets_dir / name for name in ("cover.pdf", "atlas.pdf", "body.pdf")]
-    for path, label in zip(
-        assets, ("CoverGraphic", "AtlasGraphic", "BodyGraphic"), strict=True
+    # Exercise the tall cover input and real title/DOI together in a small render.
+    for path, label, height in zip(
+        assets,
+        ("CoverGraphic", "AtlasGraphic", "BodyGraphic"),
+        (300, 200, 200),
+        strict=True,
     ):
-        path.write_bytes(pdf_bytes(label))
-    (manuscript / "config.yaml").write_text(
-        "paper:\n  title: FixtureTitlePage\n"
-        "authors:\n  - name: Fixture Author\n"
-        "book:\n  cover:\n    image: assets/cover.pdf\n"
-        "front_matter:\n  page_two_visual:\n    image: assets/atlas.pdf\n"
-        "    title: FixtureAtlasPage\n    caption: FixtureAtlasCaption\n",
-        encoding="utf-8",
+        path.write_bytes(pdf_bytes(label, height=height))
+    actual_metadata = yaml.safe_load(
+        (Path(ROOT) / "docs" / "manuscript" / "config.yaml").read_text(encoding="utf-8")
     )
+    paper = actual_metadata["paper"]
+    doi = actual_metadata["publication"]["doi"]
+    config = {
+        "paper": paper,
+        "authors": actual_metadata["authors"],
+        "book": {"cover": {"image": "assets/cover.pdf"}},
+        "publication": {"doi": doi},
+        "front_matter": {
+            "page_two_visual": {
+                "image": "assets/atlas.pdf",
+                "title": "FixtureAtlasPage",
+                "caption": "FixtureAtlasCaption",
+            }
+        },
+    }
+    (manuscript / "config.yaml").write_text(yaml.safe_dump(config), encoding="utf-8")
     (manuscript / "preamble.md").write_text(
-        "```latex\n\\usepackage{graphicx}\n```\n", encoding="utf-8"
+        "\x60\x60\x60latex\n"
+        "\\usepackage{graphicx}\n"
+        "\\usepackage{geometry}\n"
+        "\\geometry{left=0.10in,right=0.10in,top=0.25in,bottom=0.25in}\n"
+        "\x60\x60\x60\n",
+        encoding="utf-8",
     )
     (manuscript / "references.bib").write_text(
         "@book{fixture,\n title={Fixture Publication},\n author={Example, Test},\n"
@@ -278,4 +304,6 @@ def pdf_project(tmp_path, pdf_bytes):
         "revision": revision,
         "inputs": inputs,
         "git_env": git_env,
+        "paper": paper,
+        "doi": doi,
     }
