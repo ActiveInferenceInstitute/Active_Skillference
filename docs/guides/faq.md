@@ -128,9 +128,12 @@ token is unbacked or any bare result number is found, nothing is written.
 `scripts/bootstrap_local_skilltree.py` by default. The bootstrap path creates/reuses
 local `FORM` auth, builds + provenance-renders the project, drives
 `src/skilltree/seeder.py` to create it over REST in dependency-safe (topological) order,
-and verifies trusted-client token exchange. The live seed requires Docker; without it,
-the export-to-JSON path still works fully offline. Use `scripts/seed_skilltree.py`
-directly only when the target deployment supports explicit admin bearer-token writes.
+and verifies trusted-client token exchange. The live seed requires Docker. The JSON
+export runs locally once the Python environment is prepared.
+[Prepare for offline use](quickstart.md#prepare-for-offline-use)
+
+Use `scripts/seed_skilltree.py` directly only when the target deployment supports
+explicit admin bearer-token writes.
 
 ## See also
 

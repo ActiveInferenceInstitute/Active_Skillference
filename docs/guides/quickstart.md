@@ -9,9 +9,10 @@
 That is the whole cold start: it installs the environment, builds the curriculum and every
 generated artifact, brings up SkillTree, and serves the learner surface at
 `http://127.0.0.1:8765`, printing a signposted tour of the five views and the keyboard and
-screen-reader affordances. Use `./run.sh --offline` when Docker is unavailable and
-`./run.sh --check` to test readiness without starting anything. The step-by-step commands
-below are what `run.sh` runs, for when you want to drive them individually.
+screen-reader affordances. Use `./run.sh --offline` for the artifact-only dashboard
+when Docker is unavailable and `./run.sh --check` to test readiness without starting
+anything. Both dashboard launch modes run `uv sync` before building. The step-by-step
+commands below are what `run.sh` runs, for when you want to drive them individually.
 
 Help/readiness/artifact-only paths never initialize passwords. Live launchers use the shared password owner. `--skip-seed-if-live-content-ready` admits actual semantic content readiness; the removed count-only shortcut is not sufficient proof. A successful artifact build is not a running official SkillTree stack.
 
@@ -38,6 +39,22 @@ uv sync
 # Verify
 uv run python --version
 ```
+
+### Prepare for offline use
+
+While connected, run `uv sync --frozen` in the checkout you plan to use. Keep its
+Python environment and uv cache available for the same lockfile, interpreter,
+and platform. When disconnected, start the artifact-only dashboard with
+
+```bash
+UV_OFFLINE=true ./run.sh --offline
+```
+
+`UV_OFFLINE=true` tells uv to use local dependencies for its startup sync and
+subsequent commands. If uv cannot find a required package, prepare it while
+connected and retry. The artifact dashboard serves the curriculum explorer,
+lesson records, dependency graph, and generated files. Live SkillTree features
+such as quizzes, completion, points, and ranking require the live launch.
 
 ## 1. Build and validate the curriculum DAG
 
