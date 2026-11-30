@@ -78,7 +78,7 @@ def _write_fixture(
     matrix: str,
 ) -> tuple[Path, Path, Path]:
     manuscript_dir = root / "docs" / "manuscript"
-    manuscript_dir.mkdir()
+    manuscript_dir.mkdir(parents=True)
     (manuscript_dir / "01_fixture.md").write_text(manuscript, encoding="utf-8")
     bib_path = manuscript_dir / "references.bib"
     bib_path.write_text(bib, encoding="utf-8")

@@ -133,6 +133,34 @@ def _titlepage(config: dict[str, object]) -> str:
     book = book if isinstance(book, dict) else {}
     publication = publication if isinstance(publication, dict) else {}
     cover = (book.get("cover") or {}) if isinstance(book.get("cover"), dict) else {}
+    title = str(paper.get("title") or book.get("title") or "")
+    subtitle = str(paper.get("subtitle") or book.get("subtitle") or "")
+    version = str(paper.get("version") or book.get("edition") or "")
+    metadata_lines = [r"{\Huge\bfseries " + _latex_escape(title) + r"\par}"]
+    if subtitle:
+        metadata_lines.append(
+            r"\vspace{0.6em}{\Large\itshape " + _latex_escape(subtitle) + r"\par}"
+        )
+    for author in authors if isinstance(authors, list) else []:
+        if not isinstance(author, dict):
+            continue
+        name = _latex_escape(str(author.get("name", "")))
+        affiliation = _latex_escape(str(author.get("affiliation", "")))
+        orcid = _latex_escape(str(author.get("orcid", "")))
+        metadata_lines.append(r"\vspace{1.2em}{\large " + name + r"\par}")
+        if affiliation:
+            metadata_lines.append(r"{\normalsize " + affiliation + r"\par}")
+        if orcid:
+            metadata_lines.append(r"{\footnotesize ORCID " + orcid + r"\par}")
+    doi = str(publication.get("doi", ""))
+    if doi:
+        metadata_lines.append(
+            r"\vspace{1em}{\normalsize \texttt{" + _latex_escape(doi) + r"}\par}"
+        )
+    if version:
+        metadata_lines.append(
+            r"{\normalsize version " + _latex_escape(version) + r"\par}"
+        )
     lines = ["```{=latex}", r"\begin{titlepage}", r"\centering"]
     image_name = cover.get("image")
     if isinstance(image_name, str) and image_name:
@@ -143,37 +171,36 @@ def _titlepage(config: dict[str, object]) -> str:
                 f"{image_name} (resolved from {OUTPUT_MANUSCRIPT})"
             )
         lines += [
-            r"\includegraphics[width=\textwidth,height=0.72\textheight,keepaspectratio]{"
+            # Measure the wrapped metadata at its final width before sizing the cover.
+            r"\newsavebox{\skillferenceCoverMetadata}",
+            r"\begin{lrbox}{\skillferenceCoverMetadata}",
+            r"\begin{minipage}{\textwidth}\centering",
+            *metadata_lines,
+            r"\end{minipage}",
+            r"\end{lrbox}",
+            r"\newlength{\skillferenceCoverImageHeight}",
+            (
+                r"\setlength{\skillferenceCoverImageHeight}{\dimexpr"
+                r"\textheight-\ht\skillferenceCoverMetadata"
+                r"-\dp\skillferenceCoverMetadata-2\baselineskip\relax}"
+            ),
+            r"\ifdim\skillferenceCoverImageHeight>0.72\textheight",
+            r"\setlength{\skillferenceCoverImageHeight}{0.72\textheight}",
+            r"\fi",
+            r"\ifdim\skillferenceCoverImageHeight<1pt",
+            (
+                r"\PackageError{active-skillference}{Cover metadata leaves no space for the image}"
+                r"{Reduce the cover metadata to fit on the title page.}"
+            ),
+            r"\fi",
+            r"\noindent\includegraphics[width=\textwidth,height=\skillferenceCoverImageHeight,keepaspectratio]{"
             + image.as_posix()
-            + "}",
+            + r"}\par",
             r"\vfill",
+            r"\noindent\usebox{\skillferenceCoverMetadata}\par",
         ]
-    title = str(paper.get("title") or book.get("title") or "")
-    subtitle = str(paper.get("subtitle") or book.get("subtitle") or "")
-    version = str(paper.get("version") or book.get("edition") or "")
-    lines.append(r"{\Huge\bfseries " + _latex_escape(title) + r"\par}")
-    if subtitle:
-        lines.append(
-            r"\vspace{0.6em}{\Large\itshape " + _latex_escape(subtitle) + r"\par}"
-        )
-    for author in authors if isinstance(authors, list) else []:
-        if not isinstance(author, dict):
-            continue
-        name = _latex_escape(str(author.get("name", "")))
-        affiliation = _latex_escape(str(author.get("affiliation", "")))
-        orcid = _latex_escape(str(author.get("orcid", "")))
-        lines.append(r"\vspace{1.2em}{\large " + name + r"\par}")
-        if affiliation:
-            lines.append(r"{\normalsize " + affiliation + r"\par}")
-        if orcid:
-            lines.append(r"{\footnotesize ORCID " + orcid + r"\par}")
-    doi = str(publication.get("doi", ""))
-    if doi:
-        lines.append(
-            r"\vspace{1em}{\normalsize \texttt{" + _latex_escape(doi) + r"}\par}"
-        )
-    if version:
-        lines.append(r"{\normalsize version " + _latex_escape(version) + r"\par}")
+    else:
+        lines += metadata_lines
     lines += [r"\end{titlepage}", "```", ""]
     return "\n".join(lines)
 

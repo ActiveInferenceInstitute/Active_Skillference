@@ -73,8 +73,8 @@ def test_build_generated_outputs_returns_existing_artifact_bundle(
 def test_importable_builder_raises_package_error_for_endorsement_overreach(
     tmp_path: Path,
 ) -> None:
-    manuscript = tmp_path / "manuscript"
-    manuscript.mkdir()
+    manuscript = tmp_path / "docs" / "manuscript"
+    manuscript.mkdir(parents=True)
     (manuscript / "00_fixture.md").write_text(
         "The platform is NSA approved for all learners.",
         encoding="utf-8",

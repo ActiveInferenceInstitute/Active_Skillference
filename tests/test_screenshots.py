@@ -326,7 +326,9 @@ def test_manuscript_caption_matches_the_manifest_caption_exactly() -> None:
         # The caption class excludes ']' on purpose: a lazy '.*?' would span from
         # one declaration to the next filename and compare the wrong caption.
         pattern = re.compile(
-            r"!\[([^\]]*)\]\(\.\./output/figures/" + re.escape(view.filename) + r"\)"
+            r"!\[([^\]]*)\]\(\.\./\.\./output/figures/"
+            + re.escape(view.filename)
+            + r"\)"
         )
         match = pattern.search(body)
         assert match is not None, f"{view.filename} has no manuscript declaration"

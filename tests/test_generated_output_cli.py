@@ -12,8 +12,8 @@ from scripts import run_kernels
 def test_cli_reports_real_manuscript_rejection_without_replacing_the_builder(
     tmp_path: Path, monkeypatch
 ) -> None:
-    manuscript = tmp_path / "manuscript"
-    manuscript.mkdir()
+    manuscript = tmp_path / "docs" / "manuscript"
+    manuscript.mkdir(parents=True)
     (manuscript / "00_fixture.md").write_text(
         "The platform is NSA approved for all learners.\n", encoding="utf-8"
     )

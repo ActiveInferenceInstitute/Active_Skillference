@@ -193,7 +193,7 @@ def _write_inventory(root: Path) -> None:
         ),
         date=dt.date(2026, 6, 19),
     )
-    (root / "docs").mkdir(exist_ok=True)
+    (root / "docs" / "publication").mkdir(parents=True, exist_ok=True)
     (root / "docs" / "publication" / "release_readiness_inventory.md").write_text(
         text, encoding="utf-8"
     )
@@ -212,7 +212,7 @@ def _repo_with_dirty_release_state(
     )
     (root / ".gitignore").write_text(ignore_text, encoding="utf-8")
     (root / "tracked.txt").write_text("old\n", encoding="utf-8")
-    (root / "docs").mkdir()
+    (root / "docs" / "publication").mkdir(parents=True)
     (root / "docs" / "publication" / "release_readiness_inventory.md").write_text(
         "placeholder\n", encoding="utf-8"
     )
