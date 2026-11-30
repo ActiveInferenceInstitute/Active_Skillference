@@ -92,7 +92,6 @@ def test_live_count_audit_reports_historical_count_mentions(
 
 def test_live_count_audit_rejects_stale_yaml_count_literal(tmp_path: Path) -> None:
     _copy_minimal_source_surfaces(tmp_path)
-    (tmp_path / "docs").mkdir()
     (tmp_path / "docs" / "counts.yaml").write_text("skills: 599\n", encoding="utf-8")
 
     issues = audit_live_count_literals(tmp_path)
@@ -599,7 +598,7 @@ def test_build_live_counts_rejects_missing_figure_registry(tmp_path: Path) -> No
         dst = tmp_path / rel
         dst.parent.mkdir(parents=True, exist_ok=True)
         dst.write_text(src.read_text(encoding="utf-8"), encoding="utf-8")
-    manuscript_dir = tmp_path / "manuscript"
+    manuscript_dir = tmp_path / "docs" / "manuscript"
     for pattern in ("[0-9][0-9]_*.md", "[0-9][0-9][a-z]_*.md"):
         for src in (REPO / "docs" / "manuscript").glob(pattern):
             (manuscript_dir / src.name).write_text(
@@ -666,7 +665,7 @@ def _copy_minimal_source_surfaces(tmp_path: Path) -> None:
         dst = tmp_path / asset_root / filename
         dst.parent.mkdir(parents=True, exist_ok=True)
         dst.write_bytes(src.read_bytes())
-    manuscript_dir = tmp_path / "manuscript"
+    manuscript_dir = tmp_path / "docs" / "manuscript"
     for src in (REPO / "docs" / "manuscript").glob("[0-9][0-9]*_*.md"):
         (manuscript_dir / src.name).write_text(
             src.read_text(encoding="utf-8"), encoding="utf-8"

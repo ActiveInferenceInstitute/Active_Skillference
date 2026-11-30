@@ -73,7 +73,11 @@ def test_real_render_places_configured_atlas_on_physical_page_two(
         capture_output=True,
         text=True,
     ).stdout.split("\f")
-    assert "FixtureTitlePage" in extracted[0]
+    cover = " ".join(extracted[0].split())
+    assert "CoverGraphic" in cover
+    assert pdf_project["paper"]["title"] in cover
+    assert pdf_project["doi"] in cover
+    assert f"version {pdf_project['paper']['version']}" in cover
     assert "FixtureAtlasPage" in extracted[1]
     assert "FixtureAtlasCaption" in extracted[1]
     assert "AtlasGraphic" in extracted[1]

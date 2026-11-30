@@ -215,7 +215,7 @@ def test_real_manuscript_tokens_all_resolve(tmp_path) -> None:
     """
     from src.kernels.examples import build_claim_registry
 
-    manuscript_dir = Path(__file__).resolve().parents[1] / "manuscript"
+    manuscript_dir = Path(__file__).resolve().parents[1] / "docs" / "manuscript"
     reg = build_claim_registry()
     referenced = validate_manuscript_dir(
         manuscript_dir, reg
@@ -226,17 +226,18 @@ def test_real_manuscript_tokens_all_resolve(tmp_path) -> None:
 
 def test_real_manuscript_uses_pandoc_crossrefs() -> None:
     """Authored body sections should not use raw LaTeX figure references."""
-    manuscript_dir = Path(__file__).resolve().parents[1] / "manuscript"
+    manuscript_dir = Path(__file__).resolve().parents[1] / "docs" / "manuscript"
     body = "\n".join(
         path.read_text(encoding="utf-8")
         for path in sorted(manuscript_dir.glob("[0-9][0-9]_*.md"))
     )
+    assert body, "no authored manuscript sections found"
     assert r"\ref{" not in body
 
 
 def test_real_manuscript_citations_have_bib_entries() -> None:
     """Every authored body citation key should exist in references.bib."""
-    manuscript_dir = Path(__file__).resolve().parents[1] / "manuscript"
+    manuscript_dir = Path(__file__).resolve().parents[1] / "docs" / "manuscript"
     body = "\n".join(
         path.read_text(encoding="utf-8")
         for path in sorted(manuscript_dir.glob("[0-9][0-9]_*.md"))
