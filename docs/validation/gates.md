@@ -44,8 +44,8 @@ pay for a full artifact rebuild. Both use the same pytest selection mechanism
 
 `./gates.sh gnn` validates `gnn/discrete_active_inference_agent.gnn.md` against the parser
 revision pinned in `gnn/upstream.json` (required schema `gnn-importer-pin/v1`; missing or
-unsupported discriminators are rejected): tag `v5.2.1`,
-commit `c0becd6aa1bf55e5b865c2fb96ae121232f2c6ca`. It needs a prepared
+unsupported discriminators are rejected): tag `v5.4.0`,
+commit `e2bba8ae2bb5c656558a59cfa5927229f3f4e436`. It needs a prepared
 pinned checkout and fails — never skips — when `GNN_ROOT` is missing or unusable. The
 preparation commands are in [`../README.md`](../../README.md#required-local-gnn-check); the
 job that runs this arm in CI is `gnn-conformance`, displayed as
