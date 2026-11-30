@@ -35,7 +35,7 @@ def isolated_script_project(tmp_path_factory):
     global REPO
     source = REPO
     project = tmp_path_factory.mktemp("script-project")
-    for name in ("data", "manuscript", "scripts", "src", "gnn", "tests"):
+    for name in ("data", "docs", "scripts", "src", "gnn", "tests"):
         shutil.copytree(
             source / name,
             project / name,
