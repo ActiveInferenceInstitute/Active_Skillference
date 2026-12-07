@@ -80,7 +80,7 @@ jobs cannot share a filesystem, so each job installs the locked set once for its
 conformance job relies on `uv run` syncing on demand instead of an explicit sync step, and
 both jobs share the uv cache (`astral-sh/setup-uv` with `enable-cache: true`). The
 workflow pins `actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1` (v7.0.1) and
-`astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2` (v10.3.3). The repository
+`astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d` (v10.4.0). The repository
 does not use the organization's composite
 `ActiveInferenceInstitute/.github/.github/actions/setup-python-uv` action; both jobs call
 `astral-sh/setup-uv` directly, and the uv version is pinned twice on purpose — once in the
