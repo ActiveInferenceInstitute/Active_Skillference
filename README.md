@@ -496,7 +496,9 @@ every `{{claim}}` resolves · provenance linter clean. Re-running the kernels re
 every number and figure in the curriculum; exact current coverage comes from the test
 report.
 
-The gates that run offline are enforced in CI. The live proofs are not: Docker, a seeded
+**Hosted CI is currently unavailable.** GitHub Actions is unavailable for the ActiveInferenceInstitute organization (billing lock, December 2026), so the `gates` workflow does not run and its badge is not current evidence. Until hosted runs return, the merge evidence is a local run of `./gates.sh all` (plus `./gates.sh gnn` for GNN changes) on the exact commit being merged, recorded in the pull request.
+
+The gates that run offline are defined for CI. The live proofs are not: Docker, a seeded
 SkillTree, raw `FORM` login, and the browser console check need a daemon and a real
 browser, so they stay local and are deliberately never simulated. A green badge here means
 the offline gate set passed, and nothing more. Full live dependency parity has been proven

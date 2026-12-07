@@ -7,7 +7,12 @@ name: gates
 # that never ran.
 #
 # Every step delegates to an arm of ./gates.sh, so CI and a local run execute the
-# same command text and a change to a gate lands in one place. See docs/gates.md.
+# same command text and a change to a gate lands in one place. See docs/validation/gates.md.
+#
+# Hosted GitHub Actions is currently unavailable for the organization (billing
+# lock, December 2026), so this workflow does not run. Until it does, the merge
+# evidence is a local `./gates.sh all` (and `./gates.sh gnn` for GNN changes) on
+# the exact commit being merged; see docs/validation/gates.md.
 on:
   push:
     branches: [main]
