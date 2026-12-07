@@ -1,10 +1,10 @@
 {
   "dashboardFigurePaths": [
-    "manuscript/assets/screenshots/app_curriculum_learn_material.png",
-    "manuscript/assets/screenshots/app_dependency_graph.png",
-    "manuscript/assets/screenshots/app_official_learner_view.png",
-    "manuscript/assets/screenshots/app_operational_snapshot.png",
-    "manuscript/assets/screenshots/app_runtime_deployment_matrix.png",
+    "docs/manuscript/assets/screenshots/app_curriculum_learn_material.png",
+    "docs/manuscript/assets/screenshots/app_dependency_graph.png",
+    "docs/manuscript/assets/screenshots/app_official_learner_view.png",
+    "docs/manuscript/assets/screenshots/app_operational_snapshot.png",
+    "docs/manuscript/assets/screenshots/app_runtime_deployment_matrix.png",
     "output/figures/assessment_depth_matrix.png",
     "output/figures/curriculum_dag.png",
     "output/figures/curriculum_stratum_balance.png",
@@ -57,7 +57,7 @@
   ],
   "imageMetrics": [
     {
-      "bytes": 454889,
+      "bytes": 471719,
       "channels": 4,
       "filename": "curriculum_dag.png",
       "height": 1410,
@@ -67,7 +67,7 @@
       "width": 2280
     },
     {
-      "bytes": 201959,
+      "bytes": 217940,
       "channels": 4,
       "filename": "dependency_strata_flow.png",
       "height": 1125,
@@ -77,7 +77,7 @@
       "width": 1800
     },
     {
-      "bytes": 148212,
+      "bytes": 161882,
       "channels": 4,
       "filename": "assessment_depth_matrix.png",
       "height": 1035,
@@ -87,7 +87,7 @@
       "width": 1680
     },
     {
-      "bytes": 168330,
+      "bytes": 183573,
       "channels": 4,
       "filename": "curriculum_stratum_balance.png",
       "height": 990,
@@ -97,7 +97,7 @@
       "width": 1980
     },
     {
-      "bytes": 108311,
+      "bytes": 116765,
       "channels": 4,
       "filename": "free_energy_descent.png",
       "height": 750,
@@ -107,7 +107,7 @@
       "width": 1200
     },
     {
-      "bytes": 130182,
+      "bytes": 138877,
       "channels": 4,
       "filename": "efe_decomposition.png",
       "height": 720,
@@ -117,7 +117,7 @@
       "width": 1650
     },
     {
-      "bytes": 101245,
+      "bytes": 111577,
       "channels": 4,
       "filename": "planning_lookahead.png",
       "height": 720,
@@ -127,7 +127,7 @@
       "width": 1725
     },
     {
-      "bytes": 105086,
+      "bytes": 114669,
       "channels": 4,
       "filename": "predictive_coding_descent.png",
       "height": 690,
@@ -137,7 +137,7 @@
       "width": 1725
     },
     {
-      "bytes": 189801,
+      "bytes": 202899,
       "channels": 4,
       "filename": "graph_bottlenecks.png",
       "height": 1230,
@@ -147,7 +147,7 @@
       "width": 1920
     },
     {
-      "bytes": 242608,
+      "bytes": 267375,
       "channels": 4,
       "filename": "skill_neighborhood_paths.png",
       "height": 1065,
@@ -157,7 +157,7 @@
       "width": 2340
     },
     {
-      "bytes": 101443,
+      "bytes": 111970,
       "channels": 4,
       "filename": "semantic_prerequisite_coverage.png",
       "height": 900,
@@ -167,7 +167,7 @@
       "width": 1650
     },
     {
-      "bytes": 153862,
+      "bytes": 171188,
       "channels": 4,
       "filename": "validation_intent_mismatch_matrix.png",
       "height": 930,
@@ -177,7 +177,7 @@
       "width": 1830
     },
     {
-      "bytes": 126293,
+      "bytes": 144060,
       "channels": 4,
       "filename": "visual_evidence_contract_ladder.png",
       "height": 870,
@@ -187,7 +187,7 @@
       "width": 1950
     },
     {
-      "bytes": 182694,
+      "bytes": 194496,
       "channels": 4,
       "filename": "kernel_sensitivity_profiles.png",
       "height": 720,
@@ -197,7 +197,7 @@
       "width": 2100
     },
     {
-      "bytes": 381788,
+      "bytes": 422160,
       "channels": 4,
       "filename": "vfe_efe_skilltree_bridge.png",
       "height": 1350,
@@ -207,7 +207,7 @@
       "width": 2670
     },
     {
-      "bytes": 301347,
+      "bytes": 329146,
       "channels": 4,
       "filename": "scholarship_coverage.png",
       "height": 1080,
@@ -217,7 +217,7 @@
       "width": 2220
     },
     {
-      "bytes": 160299,
+      "bytes": 182507,
       "channels": 4,
       "filename": "open_science_source_map.png",
       "height": 1005,
@@ -227,7 +227,7 @@
       "width": 1890
     },
     {
-      "bytes": 249507,
+      "bytes": 271846,
       "channels": 4,
       "filename": "validation_surface_matrix.png",
       "height": 1230,
@@ -237,7 +237,7 @@
       "width": 2280
     },
     {
-      "bytes": 124505,
+      "bytes": 141098,
       "channels": 4,
       "filename": "scholarship_source_health.png",
       "height": 870,
@@ -247,7 +247,7 @@
       "width": 1410
     },
     {
-      "bytes": 96908,
+      "bytes": 104366,
       "channels": 4,
       "filename": "scientific_evidence_matrix.png",
       "height": 1020,
@@ -257,13 +257,13 @@
       "width": 1875
     },
     {
-      "bytes": 103266,
+      "bytes": 111081,
       "channels": 4,
       "filename": "roadmap_risk.png",
       "height": 960,
       "maxValue": 1.0,
       "minValue": 0.0,
-      "stddev": 0.220876,
+      "stddev": 0.227476,
       "width": 2010
     },
     {
@@ -1120,7 +1120,7 @@
     {
       "accessibility_note": "Status words, tabular figures, and per-row borders carry the meaning; the page itself exposes these as polite live regions rather than color changes.",
       "alt_text": "Screenshot of the learner dashboard header and status grid showing SkillTree online, exported skill, subject, quiz, depth, claim and artifact counts, a live dependency parity ratio, and a list of green evidence statements covering deployment readiness, artifact presence, course material coverage, curriculum diagnostics, and scholarship source health.",
-      "asset_root": "manuscript/assets/screenshots",
+      "asset_root": "docs/manuscript/assets/screenshots",
       "caption": "Learner dashboard landing view captured from the running local stack. The metric row reports exported skills, subjects, quizzes, maximum prerequisite depth, registered claims, and artifact presence, while the dependency metric shows live SkillTree parity against the export rather than the exported count alone. The evidence list below restates those machine-checked conditions in words: export counts, live graph parity, local auth readiness, course-material coverage, and figure-contract completeness are surfaced together on one page instead of being scattered across separate reports. The list continues past the fold; the frame shows the first ten of its rows. The artifact tally counts this evidence family among the tracked artifacts, so it is a completeness check on the roster rather than an independent audit of these images.",
       "chart_family": "operational status board",
       "claim_tokens": [],
@@ -1157,7 +1157,7 @@
     {
       "accessibility_note": "Progress values are written as numbers beside every gauge, and the surrounding panel keeps a text fallback link to the SkillTree login surface.",
       "alt_text": "Screenshot of the embedded official SkillTree learner display inside the project dashboard, showing an overview header with the project name, overall points at zero, a level indicator with empty stars, level progress, achieved skills at zero out of the full export, a personal rank card reading first of one user, and a point-history panel displaying its no-progress-yet empty state.",
-      "asset_root": "manuscript/assets/screenshots",
+      "asset_root": "docs/manuscript/assets/screenshots",
       "caption": "The Official Display tab captured while the embedded SkillTree learner client is mounted against the seeded project. The overview header, overall points, level and level progress rings, the achieved-skills bar reading zero of the full exported skill count, the personal rank card, and the point-history panel are all rendered by SkillTree's own client library inside the project dashboard, which is the demonstration that the export lands in the platform runtime rather than in a project reimplementation of it. Every progress value reads zero and the point-history panel shows its first-point empty state, because the capture uses a freshly seeded local identity that has completed nothing.",
       "chart_family": "embedded third-party learner runtime",
       "claim_tokens": [],
@@ -1194,7 +1194,7 @@
     {
       "accessibility_note": "The panel is a labeled live region that receives focus when opened, and every pointer is a real link with visible text rather than an icon.",
       "alt_text": "Screenshot of the curriculum explorer filtered to a single skill, with an opened local lesson panel showing headed sections for concept context, prerequisites, downstream role and assessment summary, a list of external source pointers with repository paths and commit identifiers, and buttons that open the SkillTree subject and quiz.",
-      "asset_root": "manuscript/assets/screenshots",
+      "asset_root": "docs/manuscript/assets/screenshots",
       "caption": "The Curriculum tab captured with the generated lesson record for the variational free energy skill opened through its Learn action. The panel shows the concept context, prerequisite position, downstream role, assessment summary, and the commit-pinned external source pointers generated for that skill, alongside the handoff buttons that return the learner to the official SkillTree subject and quiz routes. It is the delivery counterpart to the course-material provenance rule: local lessons link out to pinned upstream sources instead of copying them.",
       "chart_family": "record detail panel",
       "claim_tokens": [],
@@ -1231,7 +1231,7 @@
     {
       "accessibility_note": "The flow table uses a caption and header cells, and the graph controls are native labeled inputs reachable by keyboard.",
       "alt_text": "Screenshot of the dependency graph tab scrolled to a table captioned top subject-to-subject prerequisite flows, with header cells for prerequisite subject, dependent subject, and dependencies, and rows pairing named subjects and their identifiers with the count of skill dependencies between them.",
-      "asset_root": "manuscript/assets/screenshots",
+      "asset_root": "docs/manuscript/assets/screenshots",
       "caption": "The accessible prerequisite-flow table in the Graph tab, scrolled past the subject lane canvas that sits above it in the same panel. Table and canvas are built from the same server-computed flow summaries, so the prerequisite structure reaches a keyboard or screen-reader user as captioned rows with real header cells rather than only as a drawing. Each row is one directed subject-to-subject relation: a prerequisite subject, the dependent subject that requires it, and how many skill dependencies run between them, ordered by weight.",
       "chart_family": "lane diagram with paired data table",
       "claim_tokens": [],
@@ -1268,7 +1268,7 @@
     {
       "accessibility_note": "The payload block is focusable and scrollable by keyboard, and every value is literal text rather than an icon or a color.",
       "alt_text": "Screenshot of a dark preformatted panel of runtime state JSON in the runtime tab, showing a local development block whose default password is an empty string with availability false alongside the local username and reset and show-credentials commands, followed by a SkillTree reachability block and a live dependency block reporting complete parity with zero missing and zero extra dependencies.",
-      "asset_root": "manuscript/assets/screenshots",
+      "asset_root": "docs/manuscript/assets/screenshots",
       "caption": "The browser-visible runtime payload in the Runtime tab, scrolled past the deployment-mode matrix to the local development block. The default password field is an empty string and its availability flag is false, so the page reports the local username and the recovery commands while withholding the credential itself; no client secret and no bearer token appear anywhere in the payload. The same view carries the SkillTree reachability block and the live dependency parity block reporting complete parity with no missing or extra edges, which is the auth-boundary evidence in the form the browser actually receives it.",
       "chart_family": "browser-visible state payload",
       "claim_tokens": [],

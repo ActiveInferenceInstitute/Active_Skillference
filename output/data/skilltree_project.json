@@ -5532,7 +5532,7 @@
               "isCorrect": false
             }
           ],
-          "question": "A function is locally convex where its Hessian is:",
+          "question": "For a twice continuously differentiable function, which Hessian condition is sufficient for local strict convexity?",
           "questionType": "SingleChoice"
         },
         {
@@ -16835,7 +16835,7 @@
               "isCorrect": false
             }
           ],
-          "question": "The Fisher information matrix plays the role of what on a statistical manifold?",
+          "question": "For a regular model with nonsingular Fisher information, the Fisher matrix plays which role?",
           "questionType": "SingleChoice"
         },
         {
@@ -24588,19 +24588,19 @@
         {
           "answers": [
             {
-              "answer": "A fixed constant unrelated to the trade-off, as the strand's boundary conditions are applied, relative to where this skill sits in the learning path.",
+              "answer": "Changes only the epistemic coefficient relative to the pragmatic coefficient, as the strand's boundary conditions are applied.",
               "isCorrect": false
             },
             {
-              "answer": "The number of policies considered, considering how this skill is reused downstream — weigh this against the prerequisites the skill states.",
+              "answer": "Leaves relative policy probabilities unchanged, considering how this skill is reused downstream — weigh this against the prerequisites the skill states.",
               "isCorrect": false
             },
             {
-              "answer": "The slope setting the exchange rate between information and value, in light of the skill's own worked example.",
+              "answer": "Concentrates probability on policies with lower total expected free energy, in light of the skill's own worked example.",
               "isCorrect": true
             }
           ],
-          "question": "In this reading, precision plays the role of:",
+          "question": "For fixed EFE scores, increasing policy precision $\\gamma$ does what?",
           "questionType": "SingleChoice"
         },
         {
@@ -61793,7 +61793,7 @@
           "type": "Skill"
         },
         {
-          "description": "For $A\\mathbf{v}=\\lambda\\mathbf{v}$, $\\lambda$ is an eigenvalue; covariance and precision matrices are symmetric positive-definite. Learners should be able to state the concept, connect it to its prerequisites, and explain the downstream Active Inference move it makes possible.",
+          "description": "For $A\\mathbf{v}=\\lambda\\mathbf{v}$, $\\lambda$ is an eigenvalue. Covariance matrices are symmetric positive-semidefinite; a nonsingular covariance matrix is positive-definite, and its inverse precision matrix is also symmetric positive-definite.",
           "helpUrl": "",
           "name": "Eigenvalues & Positive-Definiteness",
           "numPerformToCompletion": 1,
@@ -61855,7 +61855,7 @@
           "type": "Skill"
         },
         {
-          "description": "A convex function lies below its chords: $f(\\lambda x+(1-\\lambda)y)\\le \\lambda f(x)+(1-\\lambda)f(y)$. Convexity guarantees a unique minimum — and powers Jensen's inequality later.",
+          "description": "A convex function lies below its chords for $0\\le\\lambda\\le1$: $f(\\lambda x+(1-\\lambda)y)\\le \\lambda f(x)+(1-\\lambda)f(y)$. Every local minimum is global, but convexity alone guarantees neither attainment nor uniqueness. Strict convexity gives at most one minimizer; existence requires additional conditions, such as continuity on a nonempty compact feasible set. Convexity also powers Jensen's inequality.",
           "helpUrl": "",
           "name": "Convexity",
           "numPerformToCompletion": 1,
@@ -63409,7 +63409,7 @@
           "type": "Skill"
         },
         {
-          "description": "The Fisher information matrix $g_{ij}(\\theta)=\\mathbb{E}_{p_\\theta}[\\partial_i\\log p_\\theta\\,\\partial_j\\log p_\\theta]$ is the unique (up to scale) Riemannian metric on a statistical manifold invariant under reparameterisation. It tells you how far apart two nearby distributions are in information terms.",
+          "description": "The Fisher information matrix $g_{ij}(\\theta)=\\mathbb{E}_{p_\\theta}[\\partial_i\\log p_\\theta\\,\\partial_j\\log p_\\theta]$ defines a Riemannian metric for a regular model with nonsingular Fisher information. Its line element is invariant under smooth invertible reparameterisation, but this coordinate invariance alone does not establish uniqueness. The metric measures the local distinguishability of nearby distributions.",
           "helpUrl": "",
           "name": "Fisher Information Metric",
           "numPerformToCompletion": 1,
@@ -63749,7 +63749,7 @@
           "type": "Skill"
         },
         {
-          "description": "Hierarchical inference is implemented by message passing: each level sends top-down predictions to the level below and returns bottom-up prediction errors to the level above. Under a Gaussian (Laplace) approximation these messages are precision-weighted prediction errors $\\xi^{(\\ell)} = \\Pi^{(\\ell)}\\big(\\mu^{(\\ell)} - g(\\mu^{(\\ell+1)})\\big)$, and belief updating ascends the free-energy gradient until errors are minimised across all levels simultaneously. Only the residual that a level cannot explain is forwarded upward, so well-predicted signals are 'explained away' and do not propagate. This reciprocal exchange is the computational core shared by predictive coding and discrete hierarchical active inference.",
+          "description": "Hierarchical inference is implemented by message passing: each level sends top-down predictions to the level below and returns bottom-up prediction errors to the level above. Under a Gaussian (Laplace) approximation these messages are precision-weighted prediction errors $\\xi^{(\\ell)} = \\Pi^{(\\ell)}\\big(\\mu^{(\\ell)} - g(\\mu^{(\\ell+1)})\\big)$, and belief updating follows negative free-energy gradients to reduce the joint variational objective. Only the residual that a level cannot explain is forwarded upward, so well-predicted signals are 'explained away' and do not propagate. This reciprocal exchange is the computational core shared by predictive coding and discrete hierarchical active inference.",
           "helpUrl": "",
           "name": "Prediction-Error Message Passing Across Levels",
           "numPerformToCompletion": 1,
@@ -64367,7 +64367,7 @@
           "type": "Skill"
         },
         {
-          "description": "The guidance view decomposes the pragmatic part of expected free energy into a risk term, the divergence between predicted and preferred outcomes, and an ambiguity term, the expected uncertainty of the likelihood. Shaping the preference distribution C is therefore how a designer steers behaviour: tightening C makes the policy risk-averse about deviating from goals, while flattening it tolerates a wider band of outcomes.",
+          "description": "The guidance view decomposes total expected free energy into a risk term, the divergence between predicted and preferred outcomes, and an ambiguity term, the expected uncertainty of the likelihood. Shaping the preference distribution C is therefore how a designer steers behaviour: tightening C makes the policy risk-averse about deviating from goals, while flattening it tolerates a wider band of outcomes.",
           "helpUrl": "",
           "name": "Guidance Functions and Risk-Sensitive Policies",
           "numPerformToCompletion": 1,
@@ -64378,7 +64378,7 @@
           "type": "Skill"
         },
         {
-          "description": "Rate-distortion theory asks for the least information an agent must keep to hold expected distortion below a bound; expected free energy makes the mirror trade-off, balancing the epistemic value of an observation against the pragmatic value of a preferred outcome. Both say a bounded agent should pay for information only to the extent it buys reduced cost, which is why precision behaves like the slope that sets the exchange rate between bits gathered and value pursued.",
+          "description": "Rate-distortion theory asks for the least information an agent must keep to hold expected distortion below a bound; expected free energy makes the mirror trade-off, balancing the epistemic value of an observation against the pragmatic value of a preferred outcome. A rate-distortion multiplier can set a model's relative trade-off. Policy precision is different: in $q(\\pi)=\\sigma(-\\gamma G(\\pi))$, $\\gamma$ scales total expected free energy and controls policy-selection sharpness for fixed scores, not the relative coefficients of epistemic and pragmatic components. Under the kernel's signed-value convention, pragmatic cost is the negative of pragmatic value. This policy-precision statement does not identify every model or sensory precision with the same role.",
           "helpUrl": "",
           "name": "Rate-Distortion and the Epistemic-Pragmatic Trade-Off",
           "numPerformToCompletion": 1,

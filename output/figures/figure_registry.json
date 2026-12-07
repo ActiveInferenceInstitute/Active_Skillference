@@ -730,7 +730,7 @@
   {
     "accessibility_note": "Status words, tabular figures, and per-row borders carry the meaning; the page itself exposes these as polite live regions rather than color changes.",
     "alt_text": "Screenshot of the learner dashboard header and status grid showing SkillTree online, exported skill, subject, quiz, depth, claim and artifact counts, a live dependency parity ratio, and a list of green evidence statements covering deployment readiness, artifact presence, course material coverage, curriculum diagnostics, and scholarship source health.",
-    "asset_root": "manuscript/assets/screenshots",
+    "asset_root": "docs/manuscript/assets/screenshots",
     "caption": "Learner dashboard landing view captured from the running local stack. The metric row reports exported skills, subjects, quizzes, maximum prerequisite depth, registered claims, and artifact presence, while the dependency metric shows live SkillTree parity against the export rather than the exported count alone. The evidence list below restates those machine-checked conditions in words: export counts, live graph parity, local auth readiness, course-material coverage, and figure-contract completeness are surfaced together on one page instead of being scattered across separate reports. The list continues past the fold; the frame shows the first ten of its rows. The artifact tally counts this evidence family among the tracked artifacts, so it is a completeness check on the roster rather than an independent audit of these images.",
     "chart_family": "operational status board",
     "claim_tokens": [],
@@ -767,7 +767,7 @@
   {
     "accessibility_note": "Progress values are written as numbers beside every gauge, and the surrounding panel keeps a text fallback link to the SkillTree login surface.",
     "alt_text": "Screenshot of the embedded official SkillTree learner display inside the project dashboard, showing an overview header with the project name, overall points at zero, a level indicator with empty stars, level progress, achieved skills at zero out of the full export, a personal rank card reading first of one user, and a point-history panel displaying its no-progress-yet empty state.",
-    "asset_root": "manuscript/assets/screenshots",
+    "asset_root": "docs/manuscript/assets/screenshots",
     "caption": "The Official Display tab captured while the embedded SkillTree learner client is mounted against the seeded project. The overview header, overall points, level and level progress rings, the achieved-skills bar reading zero of the full exported skill count, the personal rank card, and the point-history panel are all rendered by SkillTree's own client library inside the project dashboard, which is the demonstration that the export lands in the platform runtime rather than in a project reimplementation of it. Every progress value reads zero and the point-history panel shows its first-point empty state, because the capture uses a freshly seeded local identity that has completed nothing.",
     "chart_family": "embedded third-party learner runtime",
     "claim_tokens": [],
@@ -804,7 +804,7 @@
   {
     "accessibility_note": "The panel is a labeled live region that receives focus when opened, and every pointer is a real link with visible text rather than an icon.",
     "alt_text": "Screenshot of the curriculum explorer filtered to a single skill, with an opened local lesson panel showing headed sections for concept context, prerequisites, downstream role and assessment summary, a list of external source pointers with repository paths and commit identifiers, and buttons that open the SkillTree subject and quiz.",
-    "asset_root": "manuscript/assets/screenshots",
+    "asset_root": "docs/manuscript/assets/screenshots",
     "caption": "The Curriculum tab captured with the generated lesson record for the variational free energy skill opened through its Learn action. The panel shows the concept context, prerequisite position, downstream role, assessment summary, and the commit-pinned external source pointers generated for that skill, alongside the handoff buttons that return the learner to the official SkillTree subject and quiz routes. It is the delivery counterpart to the course-material provenance rule: local lessons link out to pinned upstream sources instead of copying them.",
     "chart_family": "record detail panel",
     "claim_tokens": [],
@@ -841,7 +841,7 @@
   {
     "accessibility_note": "The flow table uses a caption and header cells, and the graph controls are native labeled inputs reachable by keyboard.",
     "alt_text": "Screenshot of the dependency graph tab scrolled to a table captioned top subject-to-subject prerequisite flows, with header cells for prerequisite subject, dependent subject, and dependencies, and rows pairing named subjects and their identifiers with the count of skill dependencies between them.",
-    "asset_root": "manuscript/assets/screenshots",
+    "asset_root": "docs/manuscript/assets/screenshots",
     "caption": "The accessible prerequisite-flow table in the Graph tab, scrolled past the subject lane canvas that sits above it in the same panel. Table and canvas are built from the same server-computed flow summaries, so the prerequisite structure reaches a keyboard or screen-reader user as captioned rows with real header cells rather than only as a drawing. Each row is one directed subject-to-subject relation: a prerequisite subject, the dependent subject that requires it, and how many skill dependencies run between them, ordered by weight.",
     "chart_family": "lane diagram with paired data table",
     "claim_tokens": [],
@@ -878,7 +878,7 @@
   {
     "accessibility_note": "The payload block is focusable and scrollable by keyboard, and every value is literal text rather than an icon or a color.",
     "alt_text": "Screenshot of a dark preformatted panel of runtime state JSON in the runtime tab, showing a local development block whose default password is an empty string with availability false alongside the local username and reset and show-credentials commands, followed by a SkillTree reachability block and a live dependency block reporting complete parity with zero missing and zero extra dependencies.",
-    "asset_root": "manuscript/assets/screenshots",
+    "asset_root": "docs/manuscript/assets/screenshots",
     "caption": "The browser-visible runtime payload in the Runtime tab, scrolled past the deployment-mode matrix to the local development block. The default password field is an empty string and its availability flag is false, so the page reports the local username and the recovery commands while withholding the credential itself; no client secret and no bearer token appear anywhere in the payload. The same view carries the SkillTree reachability block and the live dependency parity block reporting complete parity with no missing or extra edges, which is the auth-boundary evidence in the form the browser actually receives it.",
     "chart_family": "browser-visible state payload",
     "claim_tokens": [],
