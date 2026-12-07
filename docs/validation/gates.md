@@ -5,6 +5,8 @@ arm of that script, and `.github/workflows/gates.yml` calls the arms — it does
 second copy of any command. Running an arm locally executes exactly what CI executes for
 that step.
 
+> **Hosted CI is currently unavailable.** GitHub Actions is unavailable for the ActiveInferenceInstitute organization (billing lock, December 2026), so the `gates` workflow does not run and its badge is not current evidence. Until hosted runs return, the merge evidence is a local run of `./gates.sh all` (plus `./gates.sh gnn` for GNN changes) on the exact commit being merged, recorded in the pull request.
+
 ```bash
 ./gates.sh              # default developer loop: lint, types, fast
 ./gates.sh all          # every CI arm, in CI order
