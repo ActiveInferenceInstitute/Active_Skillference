@@ -324,3 +324,36 @@ def test_real_curriculum_export_quizzes_carry_passing_contract() -> None:
         payload = quiz.to_dict()
         assert payload["numQuestions"] == len(quiz.questions) >= 1
         assert 1 <= payload["passingPercent"] <= 100
+
+
+def test_committed_skilltree_export_matches_the_current_curriculum(tmp_path) -> None:
+    """output/data/skilltree_project.json is committed; it must match the source.
+
+    The artifact arms regenerate the export instead of comparing it, so without
+    this check a catalog edit can leave the committed SkillTree handoff stale.
+    Refresh with ``./gates.sh artifacts`` and commit the result.
+    """
+    from pathlib import Path
+
+    from src.curriculum.catalog import build_curriculum
+    from src.kernels.examples import build_claim_registry
+    from src.project_identity import SKILLTREE_PROJECT_ID, SKILLTREE_PROJECT_NAME
+    from src.provenance.binding import render_graph
+    from src.skilltree import export_to_json
+
+    rendered = render_graph(build_curriculum(), build_claim_registry())
+    fresh = export_to_json(
+        rendered,
+        SKILLTREE_PROJECT_ID,
+        SKILLTREE_PROJECT_NAME,
+        tmp_path / "project.json",
+    )
+    committed = (
+        Path(__file__).resolve().parents[1]
+        / "output"
+        / "data"
+        / "skilltree_project.json"
+    )
+    assert fresh.read_bytes() == committed.read_bytes(), (
+        "output/data/skilltree_project.json is stale; run ./gates.sh artifacts and commit it"
+    )

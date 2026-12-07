@@ -2,13 +2,13 @@
   "configuredImage": "../figures/active_skillference_cover.png",
   "dashboardCategory": "cover",
   "imageMetrics": {
-    "bytes": 554676,
+    "bytes": 593733,
     "channels": 4,
     "filename": "active_skillference_cover.png",
     "height": 2880,
     "maxValue": 1.0,
     "minValue": 0.066667,
-    "stddev": 0.153898,
+    "stddev": 0.153918,
     "width": 2880
   },
   "issues": [],
