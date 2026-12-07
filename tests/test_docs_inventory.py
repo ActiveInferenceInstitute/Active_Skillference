@@ -206,3 +206,20 @@ def test_docs_describe_current_visual_contract_without_stale_route_language() ->
     syntax = docs["docs/reference/syntax_guide.md"]
     assert "quiz IDs and route fragments" not in syntax
     assert "learn-route fragments and quiz-route fragments" in syntax
+
+
+def test_gates_doc_names_the_action_pins_the_workflow_uses() -> None:
+    """docs/validation/gates.md must quote the exact action SHAs gates.yml pins.
+
+    Dependabot bumps the workflow pins; without this check the prose silently
+    keeps describing the previous SHA.
+    """
+    workflow = (REPO / ".github" / "workflows" / "gates.yml").read_text(
+        encoding="utf-8"
+    )
+    doc = (REPO / "docs" / "validation" / "gates.md").read_text(encoding="utf-8")
+    pin = re.compile(r"(actions/checkout|astral-sh/setup-uv)@([0-9a-f]{40})")
+    workflow_pins = set(pin.findall(workflow))
+    doc_pins = set(pin.findall(doc))
+    assert workflow_pins, "gates.yml pins no checkout/setup-uv action by SHA"
+    assert doc_pins == workflow_pins
