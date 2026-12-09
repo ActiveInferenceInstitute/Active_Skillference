@@ -7,7 +7,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "active_skillference"
-version = "1.0.1"
+version = "1.0.0"
 description = "High-integrity micro-learning platform for Active Inference & the Free Energy Principle on SkillTree"
 authors = [
     {name = "Daniel Ari Friedman", email = "daniel@activeinference.institute"}

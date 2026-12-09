@@ -71,10 +71,12 @@ filename's claim about that DOI stays true no matter how the source moves on. Th
 under `output/pdf/` is the current build from the current source, and will differ whenever
 the manuscript has changed since the deposit.
 
-**Versions.** The repository is at **v1.0.1**; the Zenodo deposit archives the **v1.0.0**
-manuscript. The DOI is unchanged and still correct to cite, because v1.0.1 adds committed
-outputs, a rewritten README, and the code-availability wording, and revises no result. A
-future release that changes the science gets its own version DOI under the same concept.
+**Versions.** Release metadata (`CITATION.cff`, `codemeta.json`, `.zenodo.json`,
+`pyproject.toml` and the manuscript config) names **v1.0.0**, published 2026-08-10, to
+match the only Zenodo deposit, `10.5281/zenodo.21865644`. A `v1.0.1` tag also exists; it
+adds committed outputs, a rewritten README and the code-availability wording, revises no
+result, and has no deposit behind it, so no metadata claims it. A future release that
+changes the science gets its own version DOI under the same concept.
 
 SkillTree itself is developed in the National Security Agency open-source ecosystem
 ([press release](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/article/2380858/),
