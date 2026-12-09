@@ -1660,7 +1660,12 @@ tasks:
       succeeds" unconditionally, so a --write refresh would publish a sentence the current probe no
       longer supports. Fix the generator before refreshing the snapshot. (3) The third-party notice
       sweep and the counsel-review checklist are still outstanding. Every value must come from the
-      observed records; nothing here may be fabricated.
+      observed records; nothing here may be fabricated. 2026-12-09 update: part (1) is resolved by
+      downgrading the claim to the observed deposit (maintainer decision): .zenodo.json, CITATION.cff,
+      codemeta.json, pyproject.toml, docs/manuscript/config.yaml (paper.version and book.edition) and
+      .aii/config.yaml now name version 1.0.0 published 2026-08-10, matching Zenodo record 21865644;
+      the v1.0.1 tag stays but no metadata claims it, and version_doi/version_record stay blank. Parts
+      (2) and (3) remain open, so this task stays todo.
     scholarship_plan:
       lanes:
         - delivery_and_reporting
