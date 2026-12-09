@@ -109,7 +109,8 @@ scripts that exist are `analyze_scholarship.py`,
 provenance-resolved manuscript hydration hook), `render_manuscript.py` (the authoritative
 render path), `check_docs_links.py`, `z_generate_gate_metrics.py`,
 `serve_learner_dashboard.py`,
-`run_skilltree.sh`, and `run_learning_dashboard.sh`.
+`run_skilltree.sh`, `run_learning_dashboard.sh`, and `fetch_release_assets.sh` (restores the
+release-hosted v1.0.0 PDF listed in `release-manifest.tsv`).
 
 **Zero mocks.** No `unittest.mock`, `MagicMock`, `@patch`, or `create_autospec` in
 `tests/`. Real numpy data everywhere; the SkillTree REST client is tested against a real
