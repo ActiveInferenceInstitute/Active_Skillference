@@ -8,18 +8,22 @@ paper:
   # RASP Standard: Title must be descriptive and objective
   title: "Active Skillference: A Provenance-Bound Curriculum and Reproducible Learning Infrastructure for Active Inference"
   subtitle: "A Validated Prerequisite Graph, Computational Claim Registry, and SkillTree Delivery Contract"
-  version: "1.0.1"
+  version: "1.0.0"
   date: "" # Auto-generated via `infrastructure/validation/output/validator.py` if empty
 
 book:
   title: "Active Skillference"
   subtitle: "A Validated Prerequisite Graph, Computational Claim Registry, and SkillTree Delivery Contract"
-  edition: "1.0.1"
+  edition: "1.0.0"
   year: "2026"
   license: "MIT"
   code_license: "MIT"
   cover:
     image: "../figures/active_skillference_cover.png"
+    alt: >-
+      Active Skillference cover showing curriculum totals, a color-coded
+      prerequisite graph by depth, skill and subject counts by topic, and the
+      audit chain from computational kernels to the SkillTree dashboard.
 
 front_matter:
   page_two_visual:

@@ -68,7 +68,7 @@ artifacts:
   description: Thin orchestration scripts.
 provenance:
   license: MIT
-  current_release: v1.0.1
+  current_release: v1.0.0
   citation:
     doi: 10.5281/zenodo.21865644
     text: Active Inference Institute — Active_Skillference.

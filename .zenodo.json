@@ -22,7 +22,7 @@
     "reproducible research"
   ],
   "license": "MIT",
-  "publication_date": "2026-08-09",
+  "publication_date": "2026-08-10",
   "related_identifiers": [
     {
       "identifier": "https://github.com/ActiveInferenceInstitute/Active_Skillference",
@@ -32,5 +32,5 @@
   ],
   "title": "Active Skillference: A Validated Prerequisite Graph, Computational Claim Registry, and SkillTree Delivery Contract",
   "upload_type": "software",
-  "version": "1.0.1"
+  "version": "1.0.0"
 }
