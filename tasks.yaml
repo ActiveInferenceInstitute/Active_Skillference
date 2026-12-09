@@ -511,8 +511,10 @@ tasks:
       record 21865644 returns DOI 10.5281/zenodo.21865644 (concept DOI 10.5281/zenodo.21865643) with
       version 1.0.0 published 2026-08-10, whose deposited file
       Active_Skillference_v1.0.0_DOI-10.5281-zenodo.21865644.pdf (5731097 bytes, md5
-      7e43004dbef2ebc7ade2b71197b49ec5) is byte-identical to the tracked PDF of that name at the
-      repository root. docs/manuscript/config.yaml already carries that DOI and repository URL, so the
+      7e43004dbef2ebc7ade2b71197b49ec5) is byte-identical to the PDF of that name that was tracked at
+      the repository root until it moved to the GitHub release archive-v1.0.0 (sha256
+      4dd5ba411e2606ca7db4a6258fff658020bf40906236591d0e5c4559bec2e3ca, release-manifest.tsv;
+      scripts/fetch_release_assets.sh restores it). docs/manuscript/config.yaml already carries that DOI and repository URL, so the
       decision is recorded from observed events rather than asserted. The 2026-08-09 probe
       (reachable, zero refs, GitHub API size 0) is superseded. The version-1.0.1 deposit that does
       not exist yet, and the metadata that still claims it, are tracked in

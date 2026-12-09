@@ -90,6 +90,7 @@ ls -la output/figures/     # generated PNGs plus figure_registry.json
 | `validate_gnn_spec.py` | Validate the discrete-agent GNN specification against the pinned GNN revision and the kernel | `gnn/`, `src.gnn_conformance` | none (exit 0 pass, 1 conformance failure, 2 GNN unavailable) |
 | `run_skilltree.sh` | One command: bring up Docker SkillTree + Postgres, wait for the API, then seed | `docker-compose.yml`, `vendor/` | a running instance at `http://localhost:8080` |
 | `run_learning_dashboard.sh` | One command: bring up Docker SkillTree, regenerate/export/seed, then serve the learner dashboard | `docker-compose.yml`, `src.dashboard`, `vendor/` | SkillTree plus dashboard |
+| `fetch_release_assets.sh` | Download the large files kept in a GitHub release (the deposited v1.0.0 PDF) to their paths and verify each SHA-256 | `release-manifest.tsv`, GitHub release `archive-v1.0.0` | the listed files (gitignored) |
 
 ## What each script does
 
@@ -317,6 +318,7 @@ The running server also exposes `/healthz` for a minimal local readiness check.
 
 ### `publish_zenodo_deposit.py`
 ```bash
+./scripts/fetch_release_assets.sh   # the deposited PDF lives in the archive-v1.0.0 release
 uv run python scripts/publish_zenodo_deposit.py \
   --file Active_Skillference_v1.0.0_DOI-10.5281-zenodo.21865644.pdf --confirm-publish
 ```
@@ -439,6 +441,17 @@ Requires Docker + the Compose plugin. Brings up SkillTree, waits for
 SkillTree auth by default, seeds the project, and serves the learner dashboard at
 `http://127.0.0.1:8765`. Set `ACTIVE_SKILLFERENCE_LOCAL_AUTH=0` to use the explicit
 deployment-token path instead.
+
+### `fetch_release_assets.sh`
+```bash
+./scripts/fetch_release_assets.sh            # every file in release-manifest.tsv
+./scripts/fetch_release_assets.sh '\.pdf$'   # only paths matching a grep -E pattern
+```
+Large files that should not be cloned with the source live in a GitHub release; today that
+is the v1.0.0 PDF exactly as deposited on Zenodo (release `archive-v1.0.0`). The script reads
+`release-manifest.tsv` (`asset`, `bytes`, `sha256`, `path`), skips files already present with
+the right digest, downloads the rest with `curl`, and refuses any file whose SHA-256 differs.
+The restored files are gitignored.
 
 ### `render_manuscript.py`
 ```bash

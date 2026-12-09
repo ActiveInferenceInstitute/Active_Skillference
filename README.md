@@ -51,7 +51,7 @@ repository:
 
 | What | Where |
 | --- | --- |
-| The archived manuscript, exactly as deposited | [`Active_Skillference_v1.0.0_DOI-10.5281-zenodo.21865644.pdf`](Active_Skillference_v1.0.0_DOI-10.5281-zenodo.21865644.pdf) |
+| The archived manuscript, exactly as deposited | [`Active_Skillference_v1.0.0_DOI-10.5281-zenodo.21865644.pdf`](https://github.com/ActiveInferenceInstitute/Active_Skillference/releases/download/archive-v1.0.0/Active_Skillference_v1.0.0_DOI-10.5281-zenodo.21865644.pdf) (GitHub release `archive-v1.0.0`; `scripts/fetch_release_assets.sh` puts it at the repository root and checks its SHA-256 from [`release-manifest.tsv`](release-manifest.tsv)) |
 | The current build of the manuscript | [`output/pdf/Active_Skillference_combined.pdf`](output/pdf/Active_Skillference_combined.pdf) |
 | Every generated figure | [`output/figures/`](output/figures/) with [`figure_registry.json`](output/figures/figure_registry.json) |
 | The SkillTree export | [`output/data/skilltree_project.json`](output/data/skilltree_project.json) |
