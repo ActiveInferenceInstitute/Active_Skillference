@@ -63,6 +63,9 @@ artifacts:
 - path: scripts
   kind: code
   description: Thin orchestration scripts.
+- path: docs/manuscript
+  kind: publication
+  description: Manuscript sources and artifacts.
 provenance:
   license: MIT
   current_release: v1.0.0
