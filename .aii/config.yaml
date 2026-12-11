@@ -57,9 +57,6 @@ artifacts:
 - path: data
   kind: dataset
   description: Authored inputs (scholarship matrix, claim-support rows, course-material pins).
-- path: manuscript
-  kind: publication
-  description: Manuscript sources and artifacts.
 - path: run.sh
   kind: code
   description: Cold-start, offline and readiness entry point.
