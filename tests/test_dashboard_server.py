@@ -18,6 +18,7 @@ import threading
 import time
 import urllib.error
 import urllib.request
+import uuid
 from http.server import ThreadingHTTPServer
 from pathlib import Path
 
@@ -31,6 +32,7 @@ from src.dashboard.server import (
     make_dashboard_handler,
 )
 from src.dashboard.status import check_skilltree_status
+from src.integration.full_app_stack import wait_for_dashboard
 from src.skilltree.local_auth import LocalSkillTreeState, save_local_state
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
@@ -409,14 +411,16 @@ def test_build_server_binds_configured_address(tmp_path: Path) -> None:
 
 
 def test_run_dashboard_server_stops_cleanly_on_sigint(tmp_path: Path) -> None:
-    """Run the real blocking entrypoint in a subprocess and SIGINT it."""
+    """Wait for the child dashboard to serve requests, then interrupt it."""
+    port = _free_port()
+    instance_id = uuid.uuid4().hex
     code = (
         "import sys; sys.path.insert(0, sys.argv[1]);\n"
         "from pathlib import Path\n"
         "from src.dashboard.config import make_dashboard_config\n"
         "from src.dashboard.server import run_dashboard_server\n"
         "config = make_dashboard_config(\n"
-        "    project_root=Path(sys.argv[2]), port=int(sys.argv[3])\n"
+        "    project_root=Path(sys.argv[2]), port=int(sys.argv[3]), instance_id=sys.argv[4]\n"
         ")\n"
         "run_dashboard_server(config)\n"
     )
@@ -427,19 +431,26 @@ def test_run_dashboard_server_stops_cleanly_on_sigint(tmp_path: Path) -> None:
             code,
             str(PROJECT_ROOT),
             str(tmp_path),
-            str(_free_port()),
+            str(port),
+            instance_id,
         ],
         stdout=subprocess.PIPE,
         stderr=subprocess.PIPE,
         text=True,
     )
     try:
-        time.sleep(1.0)
+        wait_for_dashboard(
+            process,
+            dashboard_url=f"http://127.0.0.1:{port}",
+            instance_id=instance_id,
+            timeout=30,
+        )
         process.send_signal(signal.SIGINT)
         stdout, _ = process.communicate(timeout=5)
     finally:
         if process.poll() is None:
             process.kill()
+            process.communicate()
     assert "learner dashboard:" in stdout
     assert "learner dashboard stopped" in stdout
     assert process.returncode == 0
