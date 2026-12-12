@@ -52,7 +52,7 @@ repository:
 | What | Where |
 | --- | --- |
 | The archived manuscript, exactly as deposited | [`Active_Skillference_v1.0.0_DOI-10.5281-zenodo.21865644.pdf`](https://github.com/ActiveInferenceInstitute/Active_Skillference/releases/download/archive-v1.0.0/Active_Skillference_v1.0.0_DOI-10.5281-zenodo.21865644.pdf) (GitHub release `archive-v1.0.0`; `scripts/fetch_release_assets.sh` puts it at the repository root and checks its SHA-256 from [`release-manifest.tsv`](release-manifest.tsv)) |
-| The current build of the manuscript | [`output/pdf/Active_Skillference_combined.pdf`](output/pdf/Active_Skillference_combined.pdf) |
+| The last committed manuscript PDF | [`output/pdf/Active_Skillference_combined.pdf`](output/pdf/Active_Skillference_combined.pdf) |
 | Every generated figure | [`output/figures/`](output/figures/) with [`figure_registry.json`](output/figures/figure_registry.json) |
 | The SkillTree export | [`output/data/skilltree_project.json`](output/data/skilltree_project.json) |
 | The claim ledger | [`output/data/claims.json`](output/data/claims.json) |
@@ -60,16 +60,14 @@ repository:
 | Web, DOCX, EPUB and slide builds | [`output/web/`](output/web/), [`output/docx/`](output/docx/), [`output/epub/`](output/epub/), [`output/slides/`](output/slides/) |
 | Dashboard screenshots | [`docs/manuscript/assets/screenshots/`](docs/manuscript/assets/screenshots/) |
 
-Committing them does not weaken the regenerability claim. Running the kernels rebuilds
-every one from source, and `validate_rendered_freshness.py` fails if a committed artifact
-has drifted from what the current source produces. Only renderer logs and LaTeX
-intermediates are withheld, since they change on every run and carry nothing to read.
+`./gates.sh artifacts` rebuilds the curriculum, claim ledger, figures, and SkillTree
+export. The committed PDF has a [legacy render receipt](output/pdf/Active_Skillference_combined.receipt.json).
+To generate a fresh PDF and verify its receipt against the current manuscript inputs,
+run `./gates.sh render` as described in the [manuscript rendering guide](docs/publication/rendering_pipeline.md).
 
-The two PDFs are deliberately distinct. The root file is the frozen v1.0.0 deposit,
-byte-identical to what `10.5281/zenodo.21865644` archives (MD5 `7e43004d…`), so the
-filename's claim about that DOI stays true no matter how the source moves on. The file
-under `output/pdf/` is the current build from the current source, and will differ whenever
-the manuscript has changed since the deposit.
+The archive release holds the frozen v1.0.0 deposit, byte-identical to the PDF at
+DOI `10.5281/zenodo.21865644` (MD5 `7e43004d…`).
+`scripts/fetch_release_assets.sh` restores that file at the repository root.
 
 **Versions.** Release metadata (`CITATION.cff`, `codemeta.json`, `.zenodo.json`,
 `pyproject.toml` and the manuscript config) names **v1.0.0**, published 2026-08-10, to
