@@ -100,6 +100,8 @@ Look up the printed prerequisites first. Then try the
 [GNN perception lab](https://github.com/ActiveInferenceInstitute/courses/blob/48654478b395ccbdfaec932bedb4fdec40a84c59/course_development/gnn/01_gnn_syntax/lab.md#part-3-compute-the-perception-update)
 as a separate worked example. Explain how the same prior can yield different
 posterior confidence for two observations from an asymmetric sensor.
+Try the [asymmetric-sensor exercise](https://github.com/ActiveInferenceInstitute/aii-active-inference-skills/blob/v0.2.0/evidence/learning-v02/README.md#give-the-exercise-before-the-answers)
+with its fixed prior and two likelihood rows, then check the posterior for each observation.
 
 ## 2. Run the kernels and render figures
 
