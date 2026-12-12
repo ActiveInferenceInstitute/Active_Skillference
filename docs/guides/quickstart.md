@@ -23,7 +23,7 @@ the test suite.
 
 ## Prerequisites
 
-- Python 3.10 or higher (the dev environment is 3.12).
+- Python 3.11 or later. Use Python 3.12 to match the documented development environment.
 - [`uv`](https://github.com/astral-sh/uv) package manager.
 - Docker is **only** needed for the optional live-SkillTree step at the end.
 
