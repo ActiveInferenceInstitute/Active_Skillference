@@ -7,6 +7,8 @@ cycle, dangling prerequisite, or non-foundational root.
 
 from __future__ import annotations
 
+import argparse
+import json
 import sys
 from pathlib import Path
 
@@ -17,6 +19,7 @@ sys.path.insert(0, str(_ROOT / "src"))
 from src.artifacts.json_io import write_json_artifact
 from src.curriculum.catalog import build_curriculum
 from src.curriculum.diagnostics import write_curriculum_diagnostic_gap_map
+from src.curriculum.education import education_bundle
 from src.curriculum.model import ALL_STRATA
 from src.project_paths import project_output_dirs
 
@@ -49,4 +52,17 @@ def main() -> Path:
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--education",
+        action="store_true",
+        help="Print the portable curriculum JSON without generating local reports",
+    )
+    if parser.parse_args().education:
+        print(
+            json.dumps(
+                education_bundle(build_curriculum()), indent=2, ensure_ascii=False
+            )
+        )
+    else:
+        main()

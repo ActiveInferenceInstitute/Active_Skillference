@@ -326,6 +326,7 @@ its curriculum; the other two specify their own models.
 ```bash
 uv sync
 uv run python scripts/build_curriculum.py    # DAG stats + diagnostic gap map
+uv run python scripts/build_curriculum.py --education > specs/education/skill-graph.json
 uv run python scripts/analyze_scholarship.py # citation coverage + source-health network
 uv run python scripts/run_kernels.py          # claims, scholarship, figures, companions, audits
 uv run python scripts/build_course_materials.py # local Learn material records

@@ -19,6 +19,7 @@ the arms, so CI and a local run are the same command text:
 ```bash
 uv sync
 uv run python scripts/build_curriculum.py     # DAG stats + diagnostic gap map
+uv run python scripts/build_curriculum.py --education > specs/education/skill-graph.json
 uv run python scripts/analyze_scholarship.py  # scholarship coverage + health network
 uv run python scripts/run_kernels.py          # claims, scholarship, figures, companions, audits
 uv run python scripts/build_course_materials.py

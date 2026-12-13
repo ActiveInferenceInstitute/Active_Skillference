@@ -60,6 +60,7 @@ such as quizzes, completion, points, and ranking require the live launch.
 
 ```bash
 uv run python scripts/build_curriculum.py
+uv run python scripts/build_curriculum.py --education > specs/education/skill-graph.json
 ```
 
 This assembles the Active Inference curriculum from `src/curriculum/catalog_data/` and the
@@ -303,3 +304,18 @@ uv run python scripts/serve_learner_dashboard.py
 | Serve artifact dashboard only | `uv run python scripts/serve_learner_dashboard.py` |
 | Seed a running instance | `uv run python scripts/seed_skilltree.py --base-url http://localhost:8080` |
 | Clean outputs | `rm -rf output/` |
+
+### Reading the portable curriculum
+
+The [education bundle](../../specs/education/skill-graph.json) exports every skill
+from the validated curriculum, including its original objective and stratum.
+For example, `ai_matrix_A` becomes `ai_matrix_a` to satisfy the shared lowercase
+identity rule. The exporter rejects collisions. Each required skill points to
+its dependent through a hard edge. A related skill points to the referring
+unit through a soft edge and never enters the prerequisite list. Following
+such a link does not unlock a skill or measure learning. This projection
+omits assessment answers, learner data and glossary entries.
+
+Run the export command above after changing the source graph, then check
+`tests/test_curriculum_education.py`. The [pointer](../../education-contract.json)
+pins the schema used by the Institute’s courses repository.

@@ -50,9 +50,9 @@ def isolated_script_project(tmp_path_factory):
         REPO = source
 
 
-def _run(script: str) -> subprocess.CompletedProcess[str]:
+def _run(script: str, *args: str) -> subprocess.CompletedProcess[str]:
     return subprocess.run(
-        [sys.executable, str(REPO / "scripts" / script)],
+        [sys.executable, str(REPO / "scripts" / script), *args],
         cwd=REPO,
         capture_output=True,
         text=True,
@@ -1068,3 +1068,10 @@ def test_bootstrap_show_local_credentials_fails_when_state_is_missing(
 
     assert result.returncode == 1
     assert "local SkillTree credentials are missing" in result.stderr
+
+
+def test_education_export_script_matches_the_reviewed_bundle() -> None:
+    result = _run("build_curriculum.py", "--education")
+    assert result.returncode == 0, result.stderr
+    reviewed = Path(__file__).resolve().parents[1] / "specs/education/skill-graph.json"
+    assert result.stdout == reviewed.read_text()
