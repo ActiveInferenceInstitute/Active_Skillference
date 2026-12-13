@@ -212,3 +212,12 @@ uv run python scripts/reset_local_skilltree.py --confirm-local-reset
 The command backs up ignored local auth state, resets the SkillTree/Postgres Compose
 volume, restarts the strict full-app stack, and leaves the no-login learner dashboard at
 `http://127.0.0.1:8765` running when proof succeeds.
+
+## What does an edge in the curriculum establish?
+
+Select a dependency in the
+[curriculum graph](manuscript/03a_results_curriculum_graph_and_assessment_quality.md).
+Trace its learning material to the
+[scholarship audit](manuscript/03b_results_scholarship_source_health_and_evidence_audits.md)
+and inspect the associated assessment. A prerequisite relation organizes study.
+Demonstrating mastery requires a learner outcome tied to that assessment.
