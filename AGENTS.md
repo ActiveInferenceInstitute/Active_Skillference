@@ -82,8 +82,8 @@ uv run mypy src
 For every PR, run the [required local GNN check](README.md#required-local-gnn-check)
 with the pinned parser and explicit `GNN_ROOT` and `GNN_PYTHON`. The `./gates.sh gnn`
 arm runs the strict validator and focused tests. Require zero skips on the clean,
-current PR head, retain the GitVault receipt, and plan and apply the
-`github-status` result using the [reviewed status workflow](README.md#publish-the-local-gnn-result).
+current PR head, retain the test reports, and publish the
+commit status using the [reviewed status workflow](README.md#publish-the-local-gnn-result).
 Verify the exact head and the passing required `gnn conformance (local)` status
 before merging. The hosted GNN job remains optional.
 
