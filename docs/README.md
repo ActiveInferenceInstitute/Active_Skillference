@@ -51,6 +51,22 @@ Four enforced invariants, all checked by the project's own code:
 `mathematics → probability → information theory → variational methods → the Free Energy
 Principle → active inference → computation → applications`
 
+## What does an edge in the curriculum establish?
+
+An arrow in the [curriculum graph](manuscript/03a_results_curriculum_graph_and_assessment_quality.md)
+sets a study order. For example, Surprise (`it_surprise`) comes before Shannon
+Entropy (`it_entropy`). The [lesson and quiz questions](../src/curriculum/catalog_data/core_strata.py#L435-L468)
+show why. Surprise describes how unlikely a single outcome is. Entropy averages
+surprise over the distribution, and the quiz asks which quantity is averaged.
+
+To check the example, find `it_entropy` in the [lesson index](../output/data/course_material_index.json)
+and compare its prerequisites with the dependencies in the [SkillTree export](../output/data/skilltree_project.json).
+The same export contains `it_entropy_quiz`. The [scholarship audit](manuscript/03b_results_scholarship_source_health_and_evidence_audits.md)
+explains how the project checks citations and links to learning materials.
+Establishing whether learners mastered the concept would require
+[learner outcomes](manuscript/07d_limitations_delivery_dependencies_and_learner_outcomes.md)
+tied to the assessment.
+
 ## Cold start
 
 One command takes a fresh checkout to the interactive learner surface, announcing each
@@ -212,12 +228,3 @@ uv run python scripts/reset_local_skilltree.py --confirm-local-reset
 The command backs up ignored local auth state, resets the SkillTree/Postgres Compose
 volume, restarts the strict full-app stack, and leaves the no-login learner dashboard at
 `http://127.0.0.1:8765` running when proof succeeds.
-
-## What does an edge in the curriculum establish?
-
-Select a dependency in the
-[curriculum graph](manuscript/03a_results_curriculum_graph_and_assessment_quality.md).
-Trace its learning material to the
-[scholarship audit](manuscript/03b_results_scholarship_source_health_and_evidence_audits.md)
-and inspect the associated assessment. A prerequisite relation organizes study.
-Demonstrating mastery requires a learner outcome tied to that assessment.
