@@ -55,16 +55,15 @@ The complete registered figure population includes captured artifacts; it is not
 | `output/figures/figure_registry.json` | Deterministic registry of generated figure labels, filenames, captions, alt text, semantic metadata, structured chart-contract fields (`question`, `takeaway`, `data_sources`, `data_grain`, `encoding`, `palette_policy`, `palette_roots`, `non_color_encoding`, `static_read`, `mobile_read`, `failure_mode`), optional table-companion ids, claim tokens, and generator functions | `src/figures/plots/registry_io.py::render_all()` → `src/figures/registry_manifest.py` / `src/figures/registry.py` | Run kernels |
 | `output/data/skilltree_project.json` | SkillTree-native project export with subjects, skills, dependencies, and quizzes, written only after the fail-closed provenance gate passes | `scripts/export_skilltree.py` → `src/skilltree/exporter.py::export_to_json()` | Export SkillTree |
 | `output/pdf/Active_Skillference_combined.pdf` | The combined manuscript PDF (the platform write-up) | `scripts/render_manuscript.py` (hydrate → pandoc --natbib → xelatex/bibtex cycle) | Render PDF (optional) |
+| `output/web/references.bib` | BibTeX download for the combined and per-section HTML pages | `scripts/ensure_web_math.py` copies `docs/manuscript/references.bib` | Prepare web output after HTML export |
 
 The numbered manuscript figures are produced together by `src/figures/plots/registry_io.py::render_all()`,
 which `src.pipeline.generated_outputs.build_generated_outputs()` invokes with the
 scholarship audit payload. The generated
 cover and named-skill atlas are separate front-matter assets: they are validated and
 exposed to the dashboard but are not listed in `figure_registry.json` or cross-referenced
-as manuscript figures. The manuscript
-render also emits per-section slide PDFs
-and HTML under `output/slides/` and `output/web/` as renderer by-products; they are not
-part of the curriculum/provenance contract and are not inventoried here.
+as manuscript figures. The wider publishing pipeline supplies the per-section
+slides and HTML under `output/slides/` and `output/web/`.
 
 The figure registry is also the dashboard's figure-semantics source. `src/figures/registry.py`
 owns the typed loader and canonical contract fields; `src/figures/registry_manifest.py`

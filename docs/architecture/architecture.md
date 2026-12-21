@@ -115,7 +115,7 @@ them, and writes outputs. None contains domain logic.
 | `validate_live_counts.py` | fails on stale generated counts in docs, metadata, roadmap, or manuscript surfaces | (exit status only) |
 | `validate_rendered_freshness.py` | confirms rendered manuscript copies match the current source artifacts | (exit status only) |
 | `validate_roadmap.py` | validates `tasks.yaml` schema/evidence, generated `TODO.md` text, and generated `docs/todo/*.md` handoff pages | (exit status only; `--write-todo` refreshes `TODO.md` and `docs/todo/*.md`) |
-| `ensure_web_math.py` | inserts MathJax into generated HTML pages that contain math | updated `output/web/*.html` when needed |
+| `ensure_web_math.py` | copies the bibliography beside the deposited HTML and inserts MathJax where needed | `output/web/references.bib` and updated `output/web/*.html` when needed |
 | `validate_web_math.py` | checks dashboard and rendered web math surfaces for MathJax support | (exit status only) |
 | `validate_dashboard_console.py` | classifies expected versus blocking dashboard browser console messages | (exit status only) |
 | `validate_docker_digests.py` | checks Docker/Compose image references for digest pinning where the local stack requires it | (exit status only) |
@@ -126,7 +126,7 @@ them, and writes outputs. None contains domain logic.
 | `run_skilltree.sh` | `docker compose up` (skills-service + Postgres) → local bootstrap seed by default | (live instance at `http://localhost:8080`) |
 | `run_learning_dashboard.sh` | Docker SkillTree → regenerate/export → seed → dashboard server | (live SkillTree + local dashboard) |
 | `render_manuscript.py` | hydrates the manuscript, assembles the sections, and drives Pandoc → XeLaTeX → bibtex with `config.yaml`, `preamble.md` and `references.bib` | `output/pdf/Active_Skillference_combined.pdf` |
-| `check_docs_links.py` | resolves every relative Markdown link and image in the authored docs | (exit status only) |
+| `check_docs_links.py` | checks public Markdown against tracked paths and manuscript HTML against staged files | (exit status only) |
 | `z_generate_gate_metrics.py` | renders or checks `docs/validation/gate_metrics.md` from the recorded arm timings | `docs/validation/gate_metrics.md` with `--write` |
 
 The table above is illustrative — the authoritative, complete `scripts/` inventory and
