@@ -150,8 +150,7 @@ Use a clean checkout of the current PR head. Prepare the frozen Skillference env
 with `uv sync --frozen` and stage the parser before starting the offline run. Use a
 dedicated checkout containing the recorded commit and its tag, plus a Python 3.12
 environment with `numpy` and `defusedxml` for the parser. From the Skillference checkout,
-set `GNN_ROOT` to a new scratch path and run the preparation commands below. In GitVault,
-follow its repository admission rules for this staging work.
+set `GNN_ROOT` to a new scratch path and run the preparation commands below.
 
 ```sh
 set -eu
@@ -188,100 +187,14 @@ uv sync --frozen --check --offline
 UV_OFFLINE=true UV_FROZEN=true UV_NO_SYNC=true ./gates.sh gnn
 ```
 
-For GitVault publication, run both checks in its governed offline test runner
-(`execute --classification test`, described in GitVault's `docs/EXECUTE.md`). Bind
-the intent to the clean PR head and pin inputs. Pass both absolute parser paths as
-arguments to the test runner and set `GNN_ROOT` and `GNN_PYTHON` inside the child so
-the launcher cannot drop them. Set `VAULT_ROOT` to the configured GitVault checkout
-and `GNN_INTENT` to the prepared test intent. From the PR checkout, run the gate
-with its existing project Python.
-
-```sh
-"$VAULT_ROOT/_tools/vault" execute \
-  --classification test --intent "$GNN_INTENT" --repository "$repo" --cwd "$PWD" -- \
-  "$PWD/.venv/bin/python" -B -c '
-import os, subprocess, sys
-from pathlib import Path
-
-out = Path(os.environ["GITVAULT_EXECUTION_OUTPUT"])
-env = dict(os.environ, GNN_ROOT=sys.argv[1], GNN_PYTHON=sys.argv[2],
-           TMPDIR=str(out), TEMP=str(out), TMP=str(out), PYTHONDONTWRITEBYTECODE="1",
-           GIT_NO_REPLACE_OBJECTS="1", UV_PROJECT_ENVIRONMENT=str(Path(sys.executable).parent.parent))
-
-def run(argv, log):
-    with (out / log).open("x") as stream:
-        subprocess.run(argv, env=env, stdin=subprocess.DEVNULL, stdout=stream,
-                       stderr=subprocess.STDOUT, check=True)
-
-run(["uv", "sync", "--frozen", "--check", "--offline"], "locked-environment.log")
-run([sys.executable, "-B", "scripts/validate_gnn_spec.py"], "conformance.json")
-run([sys.executable, "-B", "-m", "pytest", "tests/test_gnn_conformance.py",
-     "-q", "-p", "no:cacheprovider"], "pytest.log")
-summary = (out / "pytest.log").read_text().splitlines()[-1]
-if "passed" not in summary or "skipped" in summary or "failed" in summary:
-    raise SystemExit("Pinned GNN tests must pass with zero skips")
-' "$GNN_ROOT" "$GNN_PYTHON" </dev/null
-```
-
-Keep the strict validator JSON, pytest log and terminal receipt. The validator must
-succeed, and the focused pytest suite must finish with zero skips or failures.
-
 ### Publish the local GNN result
 
-An authorized maintainer uses the configured GitVault launcher with the
-mapped Institute identity and the `state` write class enabled. Set `VAULT`
-to that launcher's absolute path, `PR_NUMBER` to the pull request number, and
-`GNN_EXIT_RECEIPT` to the governed run's `exit.json`. Review the passing
-gate output and its nonempty, zero-skip test report before planning success.
-
-```sh
-set -eu
-repo=ActiveInferenceInstitute/Active_Skillference
-context='gnn conformance (local)'
-: "${VAULT:?Set VAULT}" "${PR_NUMBER:?Set PR_NUMBER}" "${GNN_EXIT_RECEIPT:?Set GNN_EXIT_RECEIPT}"
-tested_head=$(jq -er --arg repo "$repo" '
-  .payload | select(.classification == "test" and .outcome == "SUCCEEDED"
-    and .returncode == 0 and .source_unchanged == true and .binding.source == $repo
-    and .descendants.sample_errors == 0 and .descendants.remaining == [])
-  | .binding.revision | select(test("^[0-9a-f]{40}$"))
-' "$GNN_EXIT_RECEIPT")
-test "$(gh pr view "$PR_NUMBER" --repo "$repo" --json headRefOid --jq .headRefOid </dev/null)" = "$tested_head"
-
-digest=$(shasum -a 256 "$GNN_EXIT_RECEIPT")
-status_parameters=$(jq -nc --arg repo "$repo" --arg head "$tested_head" --arg context "$context" \
-  --arg digest "${digest%% *}" '{
-    repository:$repo, expected_commit:$head, context:$context, state:"success",
-    description:("Local pinned GNN checks passed. Receipt SHA-256 " + $digest[:16])
-  }')
-plan=$("$VAULT" plan github-status --parameters "$status_parameters" </dev/null)
-plan_id=$(printf '%s\n' "$plan" | jq -er .github)
-confirmation=$(printf '%s\n' "$plan" | jq -er .confirmation)
-"$VAULT" github-apply --plan "$plan_id" </dev/null
-```
-
-Review the repository, commit, context, and exact confirmation phrase in the
-plan. In the same shell, recheck the live PR head before applying. Confirm
-that GitHub reports the local context as a passing required check. A new head
-needs a fresh run and publication.
-
-```sh
-test "$(gh pr view "$PR_NUMBER" --repo "$repo" --json headRefOid --jq .headRefOid </dev/null)" = "$tested_head"
-"$VAULT" github-apply --plan "$plan_id" --apply --confirm "$confirmation" </dev/null
-gh api "repos/$repo/commits/$tested_head/status" </dev/null |
-  jq -e --arg head "$tested_head" --arg context "$context" '
-    .sha == $head and any(.statuses[]; .context == $context and .state == "success")'
-test "$(gh pr view "$PR_NUMBER" --repo "$repo" --json headRefOid --jq .headRefOid </dev/null)" = "$tested_head"
-gh pr checks "$PR_NUMBER" --repo "$repo" --required --json name,bucket </dev/null |
-  jq -e --arg context "$context" 'any(.[]; .name == $context and .bucket == "pass")'
-```
-
-For specification edits, start from GNN's [Start Here](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/v6.0.0/docs/START_HERE.md),
-[framework integration guide](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/v6.0.0/docs/gnn/integration/framework_integration_guide.md),
-and [syntax reference](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/v6.0.0/docs/gnn/reference/gnn_syntax.md).
-For the wider picture (the adoption patterns sibling repositories use, pin discipline, and
-the drift guard these checks implement), see GNN's
-[downstream adoption guide](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/v6.0.0/docs/gnn/integration/downstream_adoption.md)
-at the v6.0.0 pin.
+Keep the commands, exit codes, environment and test reports with the full
+tested commit. An authorized maintainer can publish `gnn conformance (local)` through GitHub's
+commit status API. Before publishing success, verify that every required
+arm passed without unexpected skips, that the source tree stayed clean
+and that the live pull request head still matches the tested commit.
+Read the status back on that exact commit. Repeat verification for a new head.
 
 ### Related repositories
 

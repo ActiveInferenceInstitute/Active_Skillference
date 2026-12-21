@@ -1,45 +1,45 @@
 {
-  "schema": "aii-host-skill-bundle/v1",
+  "host_baseline": "3ca5b85056e4c072ffae2fc968123c0e74304156",
   "host_repository": "ActiveInferenceInstitute/Active_Skillference",
-  "host_baseline": "2172b10c8e3f651cbd6ff116c318dae0a120adb4",
-  "skills_source": {
-    "repository": "ActiveInferenceInstitute/aii-active-inference-skills",
-    "commit": "a51b4323f4aab07011948cb223203b9410a256e5"
-  },
+  "schema": "aii-host-skill-bundle/v1",
   "selected_ids": [
     "aii-choose-learning-path"
   ],
   "selection": {
-    "repository": "ActiveInferenceInstitute/Active_Skillference",
-    "revision": "8d43314db5930f038a5e6cce377ec5884559c514",
-    "url": "https://github.com/ActiveInferenceInstitute/Active_Skillference/blob/8d43314db5930f038a5e6cce377ec5884559c514/src/curriculum/README.md",
     "direct_skills": [
       "aii-choose-learning-path"
     ],
     "prerequisite_skills": [],
+    "repository": "ActiveInferenceInstitute/Active_Skillference",
+    "revision": "8d43314db5930f038a5e6cce377ec5884559c514",
     "routes": [
       {
-        "route_id": "repo-1329128138",
+        "qualification": "reference",
         "revision": "8d43314db5930f038a5e6cce377ec5884559c514",
-        "url": "https://github.com/ActiveInferenceInstitute/Active_Skillference/blob/8d43314db5930f038a5e6cce377ec5884559c514/src/curriculum/README.md",
+        "route_id": "repo-1329128138",
+        "run_ids": [],
         "runtime": null,
         "skills": [
           "aii-choose-learning-path"
         ],
-        "qualification": "reference",
-        "run_ids": []
+        "url": "https://github.com/ActiveInferenceInstitute/Active_Skillference/blob/8d43314db5930f038a5e6cce377ec5884559c514/src/curriculum/README.md"
       },
       {
-        "route_id": "skillference-worked-bayes",
+        "qualification": "reference",
         "revision": "8d43314db5930f038a5e6cce377ec5884559c514",
-        "url": "https://github.com/ActiveInferenceInstitute/Active_Skillference/blob/8d43314db5930f038a5e6cce377ec5884559c514/docs/guides/quickstart.md",
+        "route_id": "skillference-worked-bayes",
+        "run_ids": [],
         "runtime": "no-install",
         "skills": [
           "aii-choose-learning-path"
         ],
-        "qualification": "reference",
-        "run_ids": []
+        "url": "https://github.com/ActiveInferenceInstitute/Active_Skillference/blob/8d43314db5930f038a5e6cce377ec5884559c514/docs/guides/quickstart.md"
       }
-    ]
+    ],
+    "url": "https://github.com/ActiveInferenceInstitute/Active_Skillference/blob/8d43314db5930f038a5e6cce377ec5884559c514/src/curriculum/README.md"
+  },
+  "skills_source": {
+    "commit": "472c77a40b751349e09583bae328e5879249ee55",
+    "repository": "ActiveInferenceInstitute/aii-active-inference-skills"
   }
 }
