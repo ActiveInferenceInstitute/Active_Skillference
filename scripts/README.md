@@ -36,7 +36,7 @@ uv run python scripts/validate_roadmap.py
 uv run python scripts/validate_release_readiness_inventory.py
 uv run python scripts/validate_learner_pilot_contract.py
 uv run python scripts/export_skilltree.py      # provenance-gated SkillTree project JSON
-uv run python scripts/ensure_web_math.py       # normalize rendered HTML MathJax
+uv run python scripts/ensure_web_math.py       # stage BibTeX and normalize MathJax
 uv run python scripts/validate_web_math.py     # fail if web math cannot render
 ```
 
@@ -68,7 +68,7 @@ ls -la output/figures/     # generated PNGs plus figure_registry.json
 | `validate_roadmap.py` | Validate `tasks.yaml` schema, generated metrics, evidence commands, exact generated `TODO.md` text, and generated active `docs/todo/*.md` handoff pages | `src.roadmap`, `tasks.yaml`, `TODO.md`, `docs/todo/` | none by default; `--write-todo` refreshes `TODO.md` and `docs/todo/*.md` |
 | `validate_learner_pilot_contract.py` | Validate the protocol-only learner-pilot contract, privacy boundary, event schema, outcomes, and missing-data policy | `src.pilot.contract`, `data/learner_pilot_contract.json` | none; prints a deterministic contract summary |
 | `validate_release_readiness_inventory.py` | Validate or regenerate the release inventory against real git status, untracked files, tracked diff stat, and ignored generated-output examples | `src.release_readiness`, `docs/publication/release_readiness_inventory.md`, git status | none by default; `--write` refreshes `docs/publication/release_readiness_inventory.md` and current blocker probes |
-| `ensure_web_math.py` | Insert MathJax into rendered web HTML files that contain math but lack the loader | `src.manuscript.web_math`, `output/web/` | normalized `output/web/*.html` |
+| `ensure_web_math.py` | Stage the bibliography and insert MathJax where needed | `docs/manuscript/references.bib`, `output/web/` | `output/web/references.bib`, normalized `output/web/*.html` |
 | `validate_web_math.py` | Fail if dashboard or rendered web HTML math surfaces lack MathJax support | `src.dashboard/assets/`, `output/web/` | none (exit 0/1) |
 | `publish_zenodo_deposit.py` | Upload the release artifact to the reserved Zenodo draft and publish it, minting a permanent DOI | `ZENODO_PROD_TOKEN`, `data/zenodo_reservation.json`, a release file | published deposit JSON on stdout |
 | `reserve_zenodo_doi.py` | Reserve a Zenodo DOI on an unpublished draft deposition; never publishes | `ZENODO_PROD_TOKEN` from a dotenv file, `.zenodo.json` | JSON reservation summary on stdout |
@@ -80,8 +80,8 @@ ls -la output/figures/     # generated PNGs plus figure_registry.json
 | `reconcile_live_dependencies.py` | Idempotently reconcile exported learning-path dependencies into a live local SkillTree service when bulk seeding leaves edge parity incomplete | `output/data/skilltree_project.json`, live SkillTree REST API | network (updates local SkillTree dependencies) |
 | `reset_local_skilltree.py` | Back up and reset ignored local SkillTree bootstrap state before rerunning app-ready validation | `.active_skillference_local/`, Docker/Compose, local SkillTree dashboard state | ignored local runtime state + optional app-ready proof |
 | `z_generate_manuscript_variables.py` | Template-render hook; rerun kernels (or reuse the current artifacts with `--skip-kernels`) and write provenance-resolved manuscript copies | `scripts/run_kernels.py`, `src.kernels`, `src.provenance`, `docs/manuscript/` | `output/manuscript/*.md` |
-| `render_manuscript.py` | Authoritative render path: hydrate sections, assemble them, and drive Pandoc → XeLaTeX (PDF) and Pandoc → HTML (web) | `output/manuscript/`, `docs/manuscript/config.yaml`, `docs/manuscript/preamble.md`, `docs/manuscript/references.bib`, `output/figures/` | `output/pdf/Active_Skillference_combined.pdf`, `output/web/index.html` |
-| `check_docs_links.py` | Fail if a relative Markdown link or image in the authored docs does not resolve on disk | every authored `*.md` surface, `README.md`, `AGENTS.md` | none (exit 0/1) |
+| `render_manuscript.py` | Hydrate the manuscript and render the PDF with Pandoc, XeLaTeX and BibTeX | `docs/manuscript/`, `output/manuscript/`, `output/figures/` | `output/pdf/Active_Skillference_combined.pdf` and its input receipt |
+| `check_docs_links.py` | Check tracked Markdown targets, local HTML links and bibliography bytes | Git index, public Markdown, `output/web/` | none (exit 0/1) |
 | `z_generate_gate_metrics.py` | Render `docs/validation/gate_metrics.md` from the recorded arm-timing receipt, or `--check` that it is current | `docs/_generated/arm_timings.json` | `docs/validation/gate_metrics.md` with `--write`; none with `--check` |
 | `export_skilltree.py` | Provenance-gate the curriculum and export a SkillTree-native project JSON | `src.curriculum`, `src.kernels`, `src.provenance`, `src.skilltree` | `output/data/skilltree_project.json` |
 | `seed_skilltree.py` | Build + render the project and seed it into a live SkillTree server over REST | `src.curriculum`, `src.kernels`, `src.provenance`, `src.skilltree` | network (a running SkillTree instance) |
@@ -207,9 +207,10 @@ runtime proof; Docker does not need to be running for it to pass or fail.
 uv run python scripts/ensure_web_math.py
 uv run python scripts/validate_web_math.py
 ```
-The first script normalizes rendered `output/web/*.html` files so math-bearing pages load
-MathJax. The second script fails if the dashboard app or generated web output can still
-surface raw math delimiters without a MathJax loader.
+The first script copies the authored bibliography beside the deposited HTML pages
+and adds MathJax where needed. The second checks math support in the dashboard
+and the rendered pages. Run `./gates.sh docs` to check the local web links and
+compare the bibliography with the source.
 
 ### `z_generate_manuscript_variables.py`
 Runs the same kernel/provenance gate, then writes resolved manuscript Markdown to
@@ -456,13 +457,13 @@ The restored files are gitignored.
 ### `render_manuscript.py`
 ```bash
 ./gates.sh render
-# or, without the web build and without re-running the kernels:
-uv run python scripts/render_manuscript.py --skip-kernels --pdf-only
+# PDF only, reusing the existing kernel results:
+uv run python scripts/render_manuscript.py --skip-kernels
 ```
 Hydrates the authored sections through `z_generate_manuscript_variables.py`, assembles
 them in lexicographic order with page breaks and a generated title page, and drives
-Pandoc with `pandoc-crossref` (for `[@fig:label]` / `[@sec:label]`), `pandoc-citeproc`
-(for `references.bib`), the `docs/manuscript/preamble.md` LaTeX packages and a XeLaTeX engine.
+Pandoc with `pandoc-crossref` (for `[@fig:label]` / `[@sec:label]`), `--natbib`
+and the XeLaTeX and BibTeX passes described in the [rendering guide](../docs/publication/rendering_pipeline.md).
 Missing tooling is named and the run stops; no partial PDF is written.
 
 ## Architecture

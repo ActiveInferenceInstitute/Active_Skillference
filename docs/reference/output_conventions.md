@@ -42,9 +42,8 @@ flowchart TB
     class DATA_F,FIG_F,PDF_F f
 ```
 
-The manuscript render also emits per-section Beamer slide PDFs and HTML under
-`output/slides/` and `output/web/`; those are renderer by-products, not part of the
-core curriculum/provenance contract. The generated `output/data/*.json` files, the
+The wider publishing pipeline supplies per-section Beamer slide PDFs and HTML
+under `output/slides/` and `output/web/`. The generated `output/data/*.json` files, the
 registered manuscript figures, the generated cover and page-two atlas PNGs, `output/figures/figure_registry.json`,
 and the combined manuscript PDF are the authoritative
 artifacts — inventoried with their producers in [`output_inventory.md`](output_inventory.md).
@@ -105,10 +104,12 @@ Run from the project root. Each script is a thin orchestrator over `src/`.
    `docs/manuscript/preamble.md` and `docs/manuscript/references.bib`. Renderer intermediates stay in
    a scratch directory and are not left in `output/`. See
    [`rendering_pipeline.md`](../publication/rendering_pipeline.md) for the full flow.
-6. **Normalize and validate web math** after any HTML render.
+6. **Prepare and check the web pages** after any HTML export. Keep the generated
+   `output/web/references.bib` beside the pages that link to it.
    ```bash
    uv run python scripts/ensure_web_math.py
    uv run python scripts/validate_web_math.py
+   ./gates.sh docs
    ```
 
 To seed a live SkillTree instance from the exported project, see
