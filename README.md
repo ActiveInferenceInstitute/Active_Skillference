@@ -437,11 +437,12 @@ gate fails closed. Run `./gates.sh all` (or the individual arms — `lint`, `typ
 
 ## InstituteOS sidecar
 
-This repository carries a committed [`.aii/`](.aii/README.md) sidecar with curated
-InstituteOS metadata (`aii-sidecar/v1`): category, maturity, ecosystem relations,
-key artifacts, provenance, and portable tasks. The
-[sidecar integration guide](.aii/docs/INTEGRATION.md) explains how InstituteOS
-reads the metadata. The sidecar does not affect the project's build or runtime.
+The [`.aii/`](.aii/README.md) sidecar records the project's category, maturity,
+relationships, artifacts, provenance, and portable tasks. See the
+[integration guide](.aii/docs/INTEGRATION.md#federation) for how InstituteOS
+reads this metadata. Use the [sidecar configuration](.aii/config.yaml)
+(`aii-sidecar/v1`) for current artifact paths and release metadata.
+The sidecar does not affect the project's build or runtime.
 
 ## Active Inference Skills
 
