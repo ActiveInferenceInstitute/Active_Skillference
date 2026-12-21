@@ -8,19 +8,19 @@ Use this portable bundle to choose a procedure and record what its result suppor
 
 ## Choose a workflow
 
-- [repo-1329128138](https://github.com/ActiveInferenceInstitute/Active_Skillference/blob/8d43314db5930f038a5e6cce377ec5884559c514/src/curriculum/README.md) uses `unspecified runtime`. Catalogue status `reference`. Documentary route.
-- [skillference-worked-bayes](https://github.com/ActiveInferenceInstitute/Active_Skillference/blob/8d43314db5930f038a5e6cce377ec5884559c514/docs/guides/quickstart.md) uses `no-install`. Catalogue status `reference`. Documentary route.
+- [repo-1329128138](https://github.com/ActiveInferenceInstitute/Active_Skillference/blob/8d43314db5930f038a5e6cce377ec5884559c514/src/curriculum/README.md) uses `unspecified runtime`. Catalog status `reference`. Documentary route.
+- [skillference-worked-bayes](https://github.com/ActiveInferenceInstitute/Active_Skillference/blob/8d43314db5930f038a5e6cce377ec5884559c514/docs/guides/quickstart.md) uses `no-install`. Catalog status `reference`. Documentary route.
 
 The source links identify reviewed procedures. Check the runtime, input and revision listed by the route before using a retained check as evidence. Record a new observation separately.
 
 ## Install or refresh
 
-Use the [pinned Active Inference Skills source](https://github.com/ActiveInferenceInstitute/aii-active-inference-skills/tree/a51b4323f4aab07011948cb223203b9410a256e5) with Python 3.14 or 3.15. Set the source and destination to your checkouts. Review the dry run before installing in a project.
+Use the [pinned Active Inference Skills source](https://github.com/ActiveInferenceInstitute/aii-active-inference-skills/tree/472c77a40b751349e09583bae328e5879249ee55) with Python 3.14 or 3.15. Set the source and destination to your checkouts. Review the dry run before installing in a project.
 
 ```sh
 skills_source=/path/to/aii-active-inference-skills
 project=/path/to/agent-project
-test "$(git -C "$skills_source" rev-parse HEAD)" = "a51b4323f4aab07011948cb223203b9410a256e5" && \
+test "$(git -C "$skills_source" rev-parse HEAD)" = "472c77a40b751349e09583bae328e5879249ee55" && \
 PYTHONPATH="$skills_source/src" python3.14 -m aii_skills export \
   --target codex --out "$project" --repository ActiveInferenceInstitute/Active_Skillference --dry-run
 ```
