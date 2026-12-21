@@ -105,6 +105,7 @@ collection instead of silently selecting nothing.
 | [`test_figures.py`](../../tests/test_figures.py) | Figure generators write nonblank PNGs; `render_all` emits the registered figures and required semantic metadata; typography checks reject sub-9.5px meaningful chart text outside source/caveat notes |
 | [`test_roadmap.py`](../../tests/test_roadmap.py) | `tasks.yaml`, generated metrics, live-count literals, generated `TODO.md`, and generated `docs/todo/` handoff pages remain current |
 | [`test_docs_inventory.py`](../../tests/test_docs_inventory.py) | Documentation-inventory drift checks: docs reference real figures, claims, and inventories |
+| [`test_docs_links.py`](../../tests/test_docs_links.py) | Tracked public targets, local links at the published HTML depth and a byte-identical web bibliography |
 | [`test_web_math.py`](../../tests/test_web_math.py) | Dashboard and rendered HTML math surfaces get MathJax when needed |
 | [`test_scripts_smoke.py`](../../tests/test_scripts_smoke.py) | Thin-orchestrator scripts run to exit 0: curriculum, scholarship, kernels, course materials/alignment, claim support, manuscript artifacts/variables/language, web math, SkillTree export/seed skip behavior, dashboard check, and live-dashboard validator fixtures |
 | [`test_project_paths.py`](../../tests/test_project_paths.py) | `project_output_dirs` returns the expected output directory keys |

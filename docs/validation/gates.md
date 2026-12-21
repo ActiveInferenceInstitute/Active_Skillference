@@ -23,9 +23,9 @@ that step.
 | `test` | `uv run pytest --cov=src --cov-fail-under=90` | read-only |
 | `artifacts` | `build_curriculum.py`, `run_kernels.py`, `export_skilltree.py` | writes `output/` |
 | `checks` | the ten provenance / scholarship / manuscript / roadmap / metadata validators | reads `output/` |
-| `docs` | `check_docs_links.py`, `z_generate_gate_metrics.py --check` | read-only |
+| `docs` | `check_docs_links.py`, `z_generate_gate_metrics.py --check` | checks tracked Markdown destinations, staged HTML links and bibliography bytes, and recorded gate metrics without writing files |
 | `gnn` | `validate_gnn_spec.py`, the pinned `tests/test_gnn_conformance.py` | needs `GNN_ROOT` |
-| `render` | `render_manuscript.py`, `ensure_web_math.py`, `validate_web_math.py`, `validate_rendered_freshness.py` | writes `output/pdf/` and its provenance receipt; normalizes the committed `output/web/*.html` in place when math needs the loader; rejects stale rendered publication text |
+| `render` | `render_manuscript.py`, `ensure_web_math.py`, `validate_web_math.py`, `validate_rendered_freshness.py` | writes the PDF and receipt, stages `output/web/references.bib`, normalizes MathJax when needed and rejects stale publication text |
 | `record` | times every arm except `render` (which needs a LaTeX toolchain), refreshes [`gate_metrics.md`](gate_metrics.md) | writes `docs/_generated/` |
 | `list` | prints the arms | — |
 

@@ -1,10 +1,8 @@
 #!/usr/bin/env python3
-"""Fail on a relative Markdown link or image that does not resolve on disk.
+"""Check public Markdown against Git and manuscript HTML against staged files.
 
-The documentation surface is a gate, not prose: a relative link that points at a
-renamed file silently misdirects every reader after the rename. This check walks
-the authored Markdown in the repository, strips fenced and inline code so shell
-examples are not parsed as links, and verifies that every relative target exists.
+The Markdown check skips code examples and requires destinations to be present
+and tracked. Rendered links resolve from their pages under output/web/.
 
 Anchor-only targets (``#section``) need no file, and fragment suffixes
 (``other.md#section``) are checked for the file only — heading anchors are not
@@ -14,15 +12,19 @@ validators own external locators.
 
 from __future__ import annotations
 
+import os
 import re
+import subprocess
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
 
-# Authored Markdown surfaces. Generated trees (output/, docs/todo/ pages are
-# generated but still shipped) are listed explicitly so a generated page cannot
-# carry a dangling link into the published tree.
+from src.docs_links import tracked_link_exists, web_link_issues
+
+# Public Markdown includes generated docs/todo/ pages. The web bundle is checked
+# separately at its published depth.
 SCAN_ROOTS = (
     "docs",
     "scripts",
@@ -51,14 +53,14 @@ LINK_RE = re.compile(r"!?\[[^\]\n]*\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
 REFERENCE_DEF_RE = re.compile(r"^\[[^\]\n]+\]:\s*(\S+)", re.MULTILINE)
 
 
-def _markdown_files() -> list[Path]:
+def _markdown_files(root: Path) -> list[Path]:
     files: set[Path] = set()
     for name in SCAN_FILES:
-        path = ROOT / name
+        path = root / name
         if path.is_file():
             files.add(path)
     for entry in SCAN_ROOTS:
-        base = ROOT / entry
+        base = root / entry
         if not base.exists():
             continue
         for path in base.rglob("*.md"):
@@ -85,24 +87,28 @@ def _is_out_of_scope(target: str) -> bool:
     return "{{" in target or "$" in target or target.startswith("<")
 
 
-def _unresolved(path: Path, target: str) -> bool:
-    file_part = target.split("#", 1)[0]
-    if not file_part:
-        return False
-    if file_part.startswith("/"):
-        return not (ROOT / file_part.lstrip("/")).exists()
-    return not (path.parent / file_part).exists()
+def _tracked_paths(root: Path) -> set[Path]:
+    names = subprocess.check_output(["git", "ls-files", "-z"], cwd=root)
+    files = {Path(os.fsdecode(name)) for name in names.split(b"\0") if name}
+    return files | {parent for path in files for parent in path.parents}
 
 
-def check() -> list[str]:
+def markdown_link_issues(root: Path) -> list[str]:
+    tracked = _tracked_paths(root)
     issues: list[str] = []
-    for path in _markdown_files():
+    for path in _markdown_files(root):
         for target in _targets(path.read_text(encoding="utf-8")):
             if _is_out_of_scope(target):
                 continue
-            if _unresolved(path, target):
-                issues.append(f"{path.relative_to(ROOT)}: unresolved link -> {target}")
+            if not tracked_link_exists(root, path, target, tracked):
+                issues.append(
+                    f"{path.relative_to(root)}: missing or untracked link -> {target}"
+                )
     return sorted(set(issues))
+
+
+def check() -> list[str]:
+    return markdown_link_issues(ROOT) + web_link_issues(ROOT)
 
 
 def main() -> int:
@@ -110,9 +116,11 @@ def main() -> int:
     if issues:
         for issue in issues:
             print(issue, file=sys.stderr)
-        print(f"\n{len(issues)} unresolved relative link(s)", file=sys.stderr)
+        print(f"\n{len(issues)} documentation link issue(s)", file=sys.stderr)
         return 1
-    print(f"checked {len(_markdown_files())} Markdown files: relative links resolve")
+    print(
+        f"checked {len(_markdown_files(ROOT))} Markdown files and staged manuscript web links"
+    )
     return 0
 
 

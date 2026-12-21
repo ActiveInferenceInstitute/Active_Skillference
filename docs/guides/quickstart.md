@@ -193,6 +193,7 @@ exported SkillTree project 'Active Skillference' (<skills> skills, <dependencies
 ```bash
 ./gates.sh            # lint, types, fast tests — the developer loop
 ./gates.sh test       # full suite + the 90% src/ coverage floor
+./gates.sh docs       # check tracked Markdown targets and links in the web manuscript
 ```
 
 Expected: every arm exits 0 with zero mocks and `src/` line coverage at or above the 90%

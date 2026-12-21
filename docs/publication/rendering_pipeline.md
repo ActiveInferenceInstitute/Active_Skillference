@@ -40,7 +40,7 @@ render_manuscript.py ──► pandoc --natbib → xelatex → bibtex → xelate
 output/pdf/Active_Skillference_combined.pdf
        │
        ▼
-ensure_web_math.py + validate_web_math.py ──► committed output/web/*.html stays MathJax-ready
+ensure_web_math.py + validate_web_math.py ──► web bibliography and MathJax support
 ```
 
 The learner dashboard is a local consumer of the same outputs. It is served by
@@ -167,7 +167,7 @@ leftover fails the run. `--skip-kernels` reuses the artifacts already on disk.
 
 ```bash
 ./gates.sh render
-# equivalent, and useful when iterating on prose without re-running the kernels:
+# PDF only, reusing the existing kernel results:
 uv run python scripts/render_manuscript.py --skip-kernels
 ```
 
@@ -184,28 +184,37 @@ citation cycle:
 2. `xelatex`, `bibtex`, `xelatex`, `xelatex` — the second pass resolves the `.bbl`,
    the third settles cross-references.
 
-The combined Markdown, `.tex`, `.aux`, `.log`, `.bbl`, bibliography copy and the first
-PDF passes stay in a scratch directory one level below the repository root; only the final
-`output/pdf/Active_Skillference_combined.pdf` is kept. The scratch directory has to sit at
-that depth because the manuscript writes figure paths as `../output/figures/x.png`.
+The combined Markdown, LaTeX intermediates, BibTeX input and first PDF passes
+stay in a temporary directory directly under `output/`. This matches the depth
+of `docs/manuscript/` and `output/manuscript/` for relative figure paths.
 
 After the passes, the script reads `combined.log` and fails if any reference or citation
 is still undefined, so a PDF with `[??]` in it is never published as the build output.
 
 **Final PDF target**: `output/pdf/Active_Skillference_combined.pdf`.
 
-The committed `output/web/`, `output/docx/`, `output/epub/` and `output/slides/` bundles
-are deposited publication artifacts from the wider publishing pipeline; this arm does not
-rewrite them. It does keep their math surfaces honest:
+**Preparing the deposited web pages**
+
+The wider publishing pipeline produces the HTML, DOCX, EPUB and slides. The local
+PDF renderer leaves those editions in place. After a web export, run these commands
+from the repository root.
 
 ```bash
 uv run python scripts/ensure_web_math.py
 uv run python scripts/validate_web_math.py
+./gates.sh docs
 ```
 
-The first normalizes rendered HTML that contains math so it loads MathJax; the second
-fails if the manuscript web output or the learner dashboard can still surface formulas as
-escaped text. `./gates.sh render` runs both after the PDF.
+The first step copies [the authored bibliography](../manuscript/references.bib)
+to `output/web/references.bib`. Both the combined page and the references section
+link to `references.bib` relative to their own directory. Keep that copy with the
+HTML when committing the bundle. The same step adds MathJax where needed, and
+the second checks math support in the web pages and dashboard. `./gates.sh render`
+runs both steps after the PDF.
+
+The read-only `docs` gate checks public Markdown destinations against the Git
+index. It resolves local HTML links and images from the rendered pages and
+compares the web bibliography byte for byte with its source.
 
 **Inputs the renderer consumes**:
 
