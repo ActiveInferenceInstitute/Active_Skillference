@@ -57,7 +57,8 @@ repository:
 | The SkillTree export | [`output/data/skilltree_project.json`](output/data/skilltree_project.json) |
 | The claim ledger | [`output/data/claims.json`](output/data/claims.json) |
 | Audits and coverage records | [`output/data/`](output/data/) |
-| Web, DOCX, EPUB and slide builds | [`output/web/`](output/web/), [`output/docx/`](output/docx/), [`output/epub/`](output/epub/), [`output/slides/`](output/slides/) |
+| Web manuscript | [Combined HTML](output/web/index.html), [individual sections](output/web/), [BibTeX bibliography](output/web/references.bib) |
+| DOCX, EPUB and slide builds | [`output/docx/`](output/docx/), [`output/epub/`](output/epub/), [`output/slides/`](output/slides/) |
 | Dashboard screenshots | [`docs/manuscript/assets/screenshots/`](docs/manuscript/assets/screenshots/) |
 
 `./gates.sh artifacts` rebuilds the curriculum, claim ledger, figures, and SkillTree

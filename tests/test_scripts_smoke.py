@@ -304,6 +304,9 @@ def test_validate_web_math_script_runs_with_rendered_html() -> None:
     )
     prep = _run("ensure_web_math.py")
     assert prep.returncode == 0, prep.stderr
+    assert (web_dir / "references.bib").read_bytes() == (
+        REPO / "docs" / "manuscript" / "references.bib"
+    ).read_bytes()
     result = _run("validate_web_math.py")
     assert result.returncode == 0, result.stderr
     assert "web math validation clean" in result.stdout
