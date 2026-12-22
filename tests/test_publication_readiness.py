@@ -47,6 +47,8 @@ def test_publication_metadata_matches_the_published_release() -> None:
     assert RELEASE_DOI in citation
     assert f"repository-code: {RELEASE_REPO_URL}" in citation
     assert "date-released:" in citation
+    # CFF 1.2.0 requires the full ORCID URL; a bare identifier makes the file invalid.
+    assert "orcid: https://orcid.org/0000-0001-6232-9096" in citation
     assert codemeta["identifier"] == f"https://doi.org/{RELEASE_DOI}"
     assert codemeta["codeRepository"] == RELEASE_REPO_URL
     assert zenodo["doi"] == RELEASE_DOI
