@@ -1,7 +1,383 @@
 {
-  "schema": "active-skillference-pdf/v1",
+  "inputManifest": {
+    "assets": [
+      "output/figures/active_skillference_cover.png",
+      "output/figures/active_skillference_skill_atlas.png",
+      "output/figures/app_curriculum_learn_material.png",
+      "output/figures/app_dependency_graph.png",
+      "output/figures/app_official_learner_view.png",
+      "output/figures/app_operational_snapshot.png",
+      "output/figures/app_runtime_deployment_matrix.png",
+      "output/figures/assessment_depth_matrix.png",
+      "output/figures/curriculum_dag.png",
+      "output/figures/curriculum_stratum_balance.png",
+      "output/figures/dependency_strata_flow.png",
+      "output/figures/efe_decomposition.png",
+      "output/figures/free_energy_descent.png",
+      "output/figures/graph_bottlenecks.png",
+      "output/figures/kernel_sensitivity_profiles.png",
+      "output/figures/open_science_source_map.png",
+      "output/figures/planning_lookahead.png",
+      "output/figures/predictive_coding_descent.png",
+      "output/figures/roadmap_risk.png",
+      "output/figures/scholarship_coverage.png",
+      "output/figures/scholarship_source_health.png",
+      "output/figures/scientific_evidence_matrix.png",
+      "output/figures/semantic_prerequisite_coverage.png",
+      "output/figures/skill_neighborhood_paths.png",
+      "output/figures/validation_intent_mismatch_matrix.png",
+      "output/figures/validation_surface_matrix.png",
+      "output/figures/vfe_efe_skilltree_bridge.png",
+      "output/figures/visual_evidence_contract_ladder.png"
+    ],
+    "files": [
+      {
+        "kind": "config",
+        "path": "docs/manuscript/config.yaml",
+        "sha256": "79041d7d022e0052e210b1245bfd00535d13782fd5bc06bb660995f4ab0b876e",
+        "size_bytes": 5897
+      },
+      {
+        "kind": "preamble",
+        "path": "docs/manuscript/preamble.md",
+        "sha256": "acf5fd792c999c91db784ec2bf643923d8eabbad3b46fc5c5894996520d28d00",
+        "size_bytes": 3392
+      },
+      {
+        "kind": "bibliography",
+        "path": "docs/manuscript/references.bib",
+        "sha256": "fc2564fdd97c80c215103ecdfbedf646e1643237628177875f1f0a431906e17a",
+        "size_bytes": 62155
+      },
+      {
+        "kind": "asset",
+        "path": "output/figures/active_skillference_cover.png",
+        "sha256": "389b3c10efb408efaaf25b3b4006209ad6ff5caae7d87435042a225e89649f45",
+        "size_bytes": 593733
+      },
+      {
+        "kind": "asset",
+        "path": "output/figures/active_skillference_skill_atlas.png",
+        "sha256": "43d38ccd5706020ecac775e0b1b3b3b5b861e4456702ea575524c2545dff209b",
+        "size_bytes": 316314
+      },
+      {
+        "kind": "asset",
+        "path": "output/figures/app_curriculum_learn_material.png",
+        "sha256": "57f4de880810c6d8467b92e80363b0028256b9ca4ce0096a7f568f01ba119f3b",
+        "size_bytes": 246197
+      },
+      {
+        "kind": "asset",
+        "path": "output/figures/app_dependency_graph.png",
+        "sha256": "4534faa1d92f540d5b2c95b086096c394eef6611adf3a9bab2870c697efc352b",
+        "size_bytes": 279253
+      },
+      {
+        "kind": "asset",
+        "path": "output/figures/app_official_learner_view.png",
+        "sha256": "f95999a62f644b6c238177d1a30d200cd9480479f3ed756de7f68606c8144a2b",
+        "size_bytes": 116303
+      },
+      {
+        "kind": "asset",
+        "path": "output/figures/app_operational_snapshot.png",
+        "sha256": "f19bd9d53485e948aab051c1e9c6b0719405cdd0f9dbaacdc30c8cae6ec2d3c4",
+        "size_bytes": 184697
+      },
+      {
+        "kind": "asset",
+        "path": "output/figures/app_runtime_deployment_matrix.png",
+        "sha256": "aa5b8540e98a8446da6101bac0f065b4e35adbd10d48ead7ebcde9cadac56317",
+        "size_bytes": 170462
+      },
+      {
+        "kind": "asset",
+        "path": "output/figures/assessment_depth_matrix.png",
+        "sha256": "3190310445dbe73501bac8a934c2704cd86b22131aab27ebb5f9232deefb7f25",
+        "size_bytes": 161882
+      },
+      {
+        "kind": "asset",
+        "path": "output/figures/curriculum_dag.png",
+        "sha256": "65a3f90195e3b200df553b07f970bc7eda01662095a51d763a04dfc58f5a16a4",
+        "size_bytes": 471719
+      },
+      {
+        "kind": "asset",
+        "path": "output/figures/curriculum_stratum_balance.png",
+        "sha256": "37823612f2313cadd6998e342e4fa25d7d6ac99866f3b58303d54d3e8462c5af",
+        "size_bytes": 183573
+      },
+      {
+        "kind": "asset",
+        "path": "output/figures/dependency_strata_flow.png",
+        "sha256": "327e5d56cde44d23cf2e880ece0b67c4db0699cf11968355f85866b2886f1bd5",
+        "size_bytes": 217940
+      },
+      {
+        "kind": "asset",
+        "path": "output/figures/efe_decomposition.png",
+        "sha256": "1c530346f9017ddfcfa097ef8938bd6347f6b23da90223643efe6481459c3e98",
+        "size_bytes": 138877
+      },
+      {
+        "kind": "asset",
+        "path": "output/figures/free_energy_descent.png",
+        "sha256": "95be45eec9ddd50f3c6dd580fea3409f8c57e070e60cd0528b66cfad807eaec8",
+        "size_bytes": 116765
+      },
+      {
+        "kind": "asset",
+        "path": "output/figures/graph_bottlenecks.png",
+        "sha256": "4258a3c3c0bb43585131b34e54ea850236a66025fa2b9cb7cbe24aaf87e2d875",
+        "size_bytes": 202899
+      },
+      {
+        "kind": "asset",
+        "path": "output/figures/kernel_sensitivity_profiles.png",
+        "sha256": "1056149069ccf981f3fe988200c382a6b76bb180ef59a54054457638e74832d3",
+        "size_bytes": 194496
+      },
+      {
+        "kind": "asset",
+        "path": "output/figures/open_science_source_map.png",
+        "sha256": "684b51c161b1548e79cb2e361bba1ddd4ca028e2f31b7804afedde534e6980bb",
+        "size_bytes": 182507
+      },
+      {
+        "kind": "asset",
+        "path": "output/figures/planning_lookahead.png",
+        "sha256": "3f5d80608b50a6c11d74807b36de65e37a45169b0749202b9d1e7839b3a96fe4",
+        "size_bytes": 111577
+      },
+      {
+        "kind": "asset",
+        "path": "output/figures/predictive_coding_descent.png",
+        "sha256": "c906ba8113a55c66d55347c3b2b64d8906319a2358231facfd161e56d8aa999e",
+        "size_bytes": 114669
+      },
+      {
+        "kind": "asset",
+        "path": "output/figures/roadmap_risk.png",
+        "sha256": "e9b8aa37d5c2843575edc5a04f16f7fbc06de19b5a1922388291fad5090942bf",
+        "size_bytes": 111081
+      },
+      {
+        "kind": "asset",
+        "path": "output/figures/scholarship_coverage.png",
+        "sha256": "0822230229357b94f916b248e47bfd7270857726a45af6eded4bdc5491262616",
+        "size_bytes": 329146
+      },
+      {
+        "kind": "asset",
+        "path": "output/figures/scholarship_source_health.png",
+        "sha256": "740df2631e3e2a60353e6ed0744ee59124cf7fe7e419aa149de97fdefca69d6e",
+        "size_bytes": 141098
+      },
+      {
+        "kind": "asset",
+        "path": "output/figures/scientific_evidence_matrix.png",
+        "sha256": "645dd5122b6bfecb86a12efd40745993065fe453347d07bcefd15f251a9d2bb3",
+        "size_bytes": 104366
+      },
+      {
+        "kind": "asset",
+        "path": "output/figures/semantic_prerequisite_coverage.png",
+        "sha256": "fdf9930aa74f9013666b8ab881495e4691bc0aa636158cb19400f855a5d0e5d5",
+        "size_bytes": 111970
+      },
+      {
+        "kind": "asset",
+        "path": "output/figures/skill_neighborhood_paths.png",
+        "sha256": "93cb8ecf1157a5bb2168732ec9358c6a928b7c74b2f1b7313c993c382294dca5",
+        "size_bytes": 267375
+      },
+      {
+        "kind": "asset",
+        "path": "output/figures/validation_intent_mismatch_matrix.png",
+        "sha256": "68148e96272dca6c0ae65f00d297c6e067a62197887b587c173435d4a0b7d9cf",
+        "size_bytes": 171188
+      },
+      {
+        "kind": "asset",
+        "path": "output/figures/validation_surface_matrix.png",
+        "sha256": "2bcbc7f3c518a45eb3bd4ab414fbb3b9b5c2a317e745d612d569fad01c117b5f",
+        "size_bytes": 271846
+      },
+      {
+        "kind": "asset",
+        "path": "output/figures/vfe_efe_skilltree_bridge.png",
+        "sha256": "02239870c72787d8a41b3c3e33583eca770c65f121bd4131f4a3b7e3140242f7",
+        "size_bytes": 422160
+      },
+      {
+        "kind": "asset",
+        "path": "output/figures/visual_evidence_contract_ladder.png",
+        "sha256": "a615710d1794235a8f0001af6fe56abb14289dcd5d3b0284a6c1269183eea591",
+        "size_bytes": 144060
+      },
+      {
+        "kind": "section",
+        "path": "output/manuscript/00_abstract.md",
+        "sha256": "542e29c17e2cafcfb9eb795bee1cd5ee3cc220ecf5ebca14f2c05afc13f2f453",
+        "size_bytes": 2563
+      },
+      {
+        "kind": "section",
+        "path": "output/manuscript/01_introduction.md",
+        "sha256": "e58d9322644e4d14af4fb682a030c16f0d1725699064d615fa46a803308d569d",
+        "size_bytes": 14293
+      },
+      {
+        "kind": "section",
+        "path": "output/manuscript/02_methodology.md",
+        "sha256": "3dee7184b6e88134d523bad132fde45a74d4d906c9a2ea398d9a4a225189e0f9",
+        "size_bytes": 1513
+      },
+      {
+        "kind": "section",
+        "path": "output/manuscript/02a_methodology_kernels_statistics_and_provenance.md",
+        "sha256": "9234f871be1650e3540be82a23ebcaf29649dec450a0af169d8a342d56dc80e3",
+        "size_bytes": 8853
+      },
+      {
+        "kind": "section",
+        "path": "output/manuscript/02b_methodology_scholarship_curriculum_and_strata.md",
+        "sha256": "c382fa44b0431a01d242518190af7cd49e616a36ed3011a44309be06514f203a",
+        "size_bytes": 8195
+      },
+      {
+        "kind": "section",
+        "path": "output/manuscript/02c_methodology_skilltree_dashboard_and_publication_surfaces.md",
+        "sha256": "d8181aa598ee31eae93fee7c4176563c8370aac74ee93df44bb743e7780b9eff",
+        "size_bytes": 3484
+      },
+      {
+        "kind": "section",
+        "path": "output/manuscript/03_results.md",
+        "sha256": "3da564cf0c89c795a67ce36c78b3efe4915545e2943381a8c832872369eba37d",
+        "size_bytes": 380
+      },
+      {
+        "kind": "section",
+        "path": "output/manuscript/03a_results_curriculum_graph_and_assessment_quality.md",
+        "sha256": "e2f2d6a01fd30a51b405c876125cc03e1ecbf8d182a153522801714dcf5d9c90",
+        "size_bytes": 11585
+      },
+      {
+        "kind": "section",
+        "path": "output/manuscript/03b_results_scholarship_source_health_and_evidence_audits.md",
+        "sha256": "655f653834629f925a3d38906cae072ffa800613460c60502020ebc025cf8d45",
+        "size_bytes": 9970
+      },
+      {
+        "kind": "section",
+        "path": "output/manuscript/03c_results_kernel_examples.md",
+        "sha256": "9b9aa7d3f19831681bd469de4c41ba80826f434d9cfb582b10ccdbdf6a33708d",
+        "size_bytes": 1114
+      },
+      {
+        "kind": "section",
+        "path": "output/manuscript/03d_results_skilltree_dashboard_and_front_matter_delivery.md",
+        "sha256": "7099333ad09db7ee00b80b3dfa065ad88731e8660387ae33c36d4048a771d15f",
+        "size_bytes": 8131
+      },
+      {
+        "kind": "section",
+        "path": "output/manuscript/04_conclusion.md",
+        "sha256": "3ff1831603e02f2b002f0336e92230104b1c9cd5eea622779e080e224c15328a",
+        "size_bytes": 7196
+      },
+      {
+        "kind": "section",
+        "path": "output/manuscript/05_experimental_setup.md",
+        "sha256": "0959d6b8b7b8d72d6bccf1dcd8f622580254fe830577bb11ca6735f9d2bc0290",
+        "size_bytes": 10439
+      },
+      {
+        "kind": "section",
+        "path": "output/manuscript/06_reproducibility.md",
+        "sha256": "3cca7e16c034cf0eec7e6626d86e78a260ebe25e27e74a646cb8069a827daa90",
+        "size_bytes": 12272
+      },
+      {
+        "kind": "section",
+        "path": "output/manuscript/07_scope_and_related_work.md",
+        "sha256": "08abd2960e30c8831b802b62a295b91315621623de1f21e3c4ae1a3a5f3344eb",
+        "size_bytes": 270
+      },
+      {
+        "kind": "section",
+        "path": "output/manuscript/07a_scope_platform_and_curriculum_boundaries.md",
+        "sha256": "e1dc9789990e30ee8fad7804a6d0919d752119078b92d41ab8a26b30f87b9be5",
+        "size_bytes": 1958
+      },
+      {
+        "kind": "section",
+        "path": "output/manuscript/07b_related_work_active_inference_and_information_sources.md",
+        "sha256": "ca4554f7b1c31b4e1146556ce89eadb778fb96acdb08ec4fc8b792bda87bbaa2",
+        "size_bytes": 13389
+      },
+      {
+        "kind": "section",
+        "path": "output/manuscript/07c_related_work_skilltree_security_reporting_and_open_science.md",
+        "sha256": "2cf110b477ae757e184e13271db01f1c21879647ff41dd14df49f81bc57978e8",
+        "size_bytes": 8540
+      },
+      {
+        "kind": "section",
+        "path": "output/manuscript/07d_limitations_delivery_dependencies_and_learner_outcomes.md",
+        "sha256": "5c6be8df104fef344930938908179bddc5c3b253b9396118556bea643916507c",
+        "size_bytes": 3456
+      },
+      {
+        "kind": "section",
+        "path": "output/manuscript/08_supplement_variational_free_energy.md",
+        "sha256": "29d7aa0b5bc591c82f0f9fa708e35ddcc21895cdecc11ff20cf1068d6e367e53",
+        "size_bytes": 22178
+      },
+      {
+        "kind": "section",
+        "path": "output/manuscript/09_code_and_data_availability.md",
+        "sha256": "0bb84a8ec4783d8c804cb869a474795eea3e8c8ab9ca8f1479692003d8961614",
+        "size_bytes": 2868
+      },
+      {
+        "kind": "section",
+        "path": "output/manuscript/99_references.md",
+        "sha256": "d1adba752c5f3a9507a20d61cb8fc6a438f81eb2d6fa1b271a96e22534c153f7",
+        "size_bytes": 611
+      }
+    ],
+    "sections": [
+      "output/manuscript/00_abstract.md",
+      "output/manuscript/01_introduction.md",
+      "output/manuscript/02_methodology.md",
+      "output/manuscript/02a_methodology_kernels_statistics_and_provenance.md",
+      "output/manuscript/02b_methodology_scholarship_curriculum_and_strata.md",
+      "output/manuscript/02c_methodology_skilltree_dashboard_and_publication_surfaces.md",
+      "output/manuscript/03_results.md",
+      "output/manuscript/03a_results_curriculum_graph_and_assessment_quality.md",
+      "output/manuscript/03b_results_scholarship_source_health_and_evidence_audits.md",
+      "output/manuscript/03c_results_kernel_examples.md",
+      "output/manuscript/03d_results_skilltree_dashboard_and_front_matter_delivery.md",
+      "output/manuscript/04_conclusion.md",
+      "output/manuscript/05_experimental_setup.md",
+      "output/manuscript/06_reproducibility.md",
+      "output/manuscript/07_scope_and_related_work.md",
+      "output/manuscript/07a_scope_platform_and_curriculum_boundaries.md",
+      "output/manuscript/07b_related_work_active_inference_and_information_sources.md",
+      "output/manuscript/07c_related_work_skilltree_security_reporting_and_open_science.md",
+      "output/manuscript/07d_limitations_delivery_dependencies_and_learner_outcomes.md",
+      "output/manuscript/08_supplement_variational_free_energy.md",
+      "output/manuscript/09_code_and_data_availability.md",
+      "output/manuscript/99_references.md"
+    ]
+  },
   "output_path": "output/pdf/Active_Skillference_combined.pdf",
-  "size_bytes": 5419540,
-  "sha256": "821802178b229ae4089d72b2c910aafac0485934556594866b5157615009d94b",
-  "source_revision": "222c1f06951c59fe97df4167d359222f2e5941dc"
+  "schema": "active-skillference-pdf/v2",
+  "sha256": "15660e46bd6f3b86db8309a647a83210e91c9b5f8b2f32173894ba70d544881c",
+  "size_bytes": 5694982,
+  "source_revision": "3e6c5c0e82d742bc26cfdaef3e5e652bffe7e600"
 }

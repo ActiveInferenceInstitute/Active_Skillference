@@ -145,7 +145,7 @@ note "Expect seconds if the stack is already up; several minutes on a first"
 note "image pull. Re-running is safe: compose reuses the running containers."
 if ! run_with_heartbeat "docker compose" docker compose up -d; then
   fail "The SkillTree containers did not start." \
-    "Check 'docker compose ps' and docs/troubleshooting.md." \
+    "Check 'docker compose ps' and docs/guides/troubleshooting.md." \
     "The artifact-only page still works:  ./run.sh --offline"
 fi
 printf '      waiting for %s/public/status' "$SKILLTREE_URL"
@@ -181,7 +181,7 @@ if ! run_with_heartbeat "seeding" uv run python scripts/bootstrap_local_skilltre
     "The output above ends with the failing call." \
     "If local login state is stale, reset it with:" \
     "  uv run python scripts/reset_local_skilltree.py --confirm-local-reset" \
-    "See docs/troubleshooting.md."
+    "See docs/guides/troubleshooting.md."
 fi
 note "SkillTree is seeded and reachable at $SKILLTREE_URL"
 

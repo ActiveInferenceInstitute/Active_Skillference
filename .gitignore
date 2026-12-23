@@ -43,6 +43,10 @@ tmp/
 # Local SkillTree bootstrap credentials and trusted-client secrets.
 .active_skillference_local/
 
+# Local agent work logs and evidence captures. They describe one machine's runs,
+# embed absolute home paths, and drift immediately; keep them out of history.
+.omo/
+
 # Large release files live in the GitHub release named in release-manifest.tsv;
 # fetch them with scripts/fetch_release_assets.sh.
 /Active_Skillference_v1.0.0_DOI-10.5281-zenodo.21865644.pdf
