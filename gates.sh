@@ -78,6 +78,7 @@ arm_checks() {
   uv run python scripts/validate_learner_pilot_contract.py
   uv run python scripts/validate_live_counts.py
   uv run python scripts/validate_roadmap.py
+  uv run python scripts/validate_release_readiness_inventory.py
   uv run python scripts/validate_docker_digests.py
 }
 
