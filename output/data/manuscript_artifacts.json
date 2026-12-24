@@ -57,7 +57,7 @@
   ],
   "imageMetrics": [
     {
-      "bytes": 471719,
+      "bytes": 454889,
       "channels": 4,
       "filename": "curriculum_dag.png",
       "height": 1410,
@@ -67,7 +67,7 @@
       "width": 2280
     },
     {
-      "bytes": 217940,
+      "bytes": 201959,
       "channels": 4,
       "filename": "dependency_strata_flow.png",
       "height": 1125,
@@ -77,7 +77,7 @@
       "width": 1800
     },
     {
-      "bytes": 161882,
+      "bytes": 148212,
       "channels": 4,
       "filename": "assessment_depth_matrix.png",
       "height": 1035,
@@ -87,7 +87,7 @@
       "width": 1680
     },
     {
-      "bytes": 183573,
+      "bytes": 168330,
       "channels": 4,
       "filename": "curriculum_stratum_balance.png",
       "height": 990,
@@ -97,7 +97,7 @@
       "width": 1980
     },
     {
-      "bytes": 116765,
+      "bytes": 108349,
       "channels": 4,
       "filename": "free_energy_descent.png",
       "height": 750,
@@ -107,7 +107,7 @@
       "width": 1200
     },
     {
-      "bytes": 138877,
+      "bytes": 130182,
       "channels": 4,
       "filename": "efe_decomposition.png",
       "height": 720,
@@ -117,7 +117,7 @@
       "width": 1650
     },
     {
-      "bytes": 111577,
+      "bytes": 101245,
       "channels": 4,
       "filename": "planning_lookahead.png",
       "height": 720,
@@ -127,7 +127,7 @@
       "width": 1725
     },
     {
-      "bytes": 114669,
+      "bytes": 105086,
       "channels": 4,
       "filename": "predictive_coding_descent.png",
       "height": 690,
@@ -137,7 +137,7 @@
       "width": 1725
     },
     {
-      "bytes": 202899,
+      "bytes": 189801,
       "channels": 4,
       "filename": "graph_bottlenecks.png",
       "height": 1230,
@@ -147,7 +147,7 @@
       "width": 1920
     },
     {
-      "bytes": 267375,
+      "bytes": 242608,
       "channels": 4,
       "filename": "skill_neighborhood_paths.png",
       "height": 1065,
@@ -157,7 +157,7 @@
       "width": 2340
     },
     {
-      "bytes": 111970,
+      "bytes": 101443,
       "channels": 4,
       "filename": "semantic_prerequisite_coverage.png",
       "height": 900,
@@ -167,7 +167,7 @@
       "width": 1650
     },
     {
-      "bytes": 171188,
+      "bytes": 153862,
       "channels": 4,
       "filename": "validation_intent_mismatch_matrix.png",
       "height": 930,
@@ -177,7 +177,7 @@
       "width": 1830
     },
     {
-      "bytes": 144060,
+      "bytes": 126293,
       "channels": 4,
       "filename": "visual_evidence_contract_ladder.png",
       "height": 870,
@@ -187,7 +187,7 @@
       "width": 1950
     },
     {
-      "bytes": 194496,
+      "bytes": 182694,
       "channels": 4,
       "filename": "kernel_sensitivity_profiles.png",
       "height": 720,
@@ -197,7 +197,7 @@
       "width": 2100
     },
     {
-      "bytes": 422160,
+      "bytes": 381788,
       "channels": 4,
       "filename": "vfe_efe_skilltree_bridge.png",
       "height": 1350,
@@ -207,7 +207,7 @@
       "width": 2670
     },
     {
-      "bytes": 329146,
+      "bytes": 301347,
       "channels": 4,
       "filename": "scholarship_coverage.png",
       "height": 1080,
@@ -217,7 +217,7 @@
       "width": 2220
     },
     {
-      "bytes": 182507,
+      "bytes": 160299,
       "channels": 4,
       "filename": "open_science_source_map.png",
       "height": 1005,
@@ -227,7 +227,7 @@
       "width": 1890
     },
     {
-      "bytes": 271846,
+      "bytes": 249507,
       "channels": 4,
       "filename": "validation_surface_matrix.png",
       "height": 1230,
@@ -237,7 +237,7 @@
       "width": 2280
     },
     {
-      "bytes": 141098,
+      "bytes": 124505,
       "channels": 4,
       "filename": "scholarship_source_health.png",
       "height": 870,
@@ -247,7 +247,7 @@
       "width": 1410
     },
     {
-      "bytes": 104366,
+      "bytes": 96908,
       "channels": 4,
       "filename": "scientific_evidence_matrix.png",
       "height": 1020,
@@ -257,7 +257,7 @@
       "width": 1875
     },
     {
-      "bytes": 111081,
+      "bytes": 101759,
       "channels": 4,
       "filename": "roadmap_risk.png",
       "height": 960,
