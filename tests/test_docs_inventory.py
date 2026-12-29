@@ -208,6 +208,14 @@ def test_docs_describe_current_visual_contract_without_stale_route_language() ->
     assert "learn-route fragments and quiz-route fragments" in syntax
 
 
+def test_readme_describes_the_learner_token_boundary() -> None:
+    text = " ".join((REPO / "README.md").read_text(encoding="utf-8").split())
+    assert "`/api/skilltree/token`" in text
+    assert "admin password and trusted-client secret stay on the server" in text
+    assert "temporary learner bearer token in browser memory" in text
+    assert "Neither saves it to persistent browser storage" in text
+
+
 def test_gates_doc_names_the_action_pins_the_workflow_uses() -> None:
     """docs/validation/gates.md must quote the exact action SHAs gates.yml pins.
 

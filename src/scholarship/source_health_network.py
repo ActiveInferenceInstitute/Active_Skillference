@@ -98,6 +98,16 @@ def _open_url(
     return _PUBLIC_URL_OPENER.open(request, timeout=timeout)
 
 
+def _url_error_status(exc: urllib.error.URLError) -> str:
+    """urllib wraps connection timeouts but can raise read timeouts directly."""
+    if isinstance(exc.reason, TimeoutError):
+        return "timeout:socket"
+    reason = str(exc.reason)
+    if reason.startswith("blocked_url:"):
+        return reason
+    return f"url_error:{reason}"
+
+
 def _check_url(url: str, *, timeout: float, allow_private: bool = False) -> str:
     if not allow_private:
         block_status = _public_http_url_block_status(url)
@@ -126,10 +136,7 @@ def _check_url(url: str, *, timeout: float, allow_private: bool = False) -> str:
     except TimeoutError:
         return "timeout:read"
     except urllib.error.URLError as exc:
-        reason = str(exc.reason)
-        if reason.startswith("blocked_url:"):
-            return reason
-        return f"url_error:{reason}"
+        return _url_error_status(exc)
     except ssl.SSLError as exc:
         return f"tls_error:{exc.reason}"
     except OSError as exc:
@@ -163,10 +170,7 @@ def _check_url_get(
     except TimeoutError:
         return "timeout:read"
     except urllib.error.URLError as exc:
-        reason = str(exc.reason)
-        if reason.startswith("blocked_url:"):
-            return reason
-        return f"url_error:{reason}"
+        return _url_error_status(exc)
     except ssl.SSLError as exc:
         return f"tls_error:{exc.reason}"
     except OSError as exc:

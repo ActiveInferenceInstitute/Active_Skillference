@@ -166,7 +166,11 @@ def validate_source_health(
     timeout: float = 5.0,
     allow_private: bool = False,
 ) -> SourceHealthAudit:
-    """Raise if source-health checks find issues.
+    """Enforce metadata quality and optionally fail on hard reachability errors.
+
+    Online checks retain every finding in the audit. Only strict online checks
+    reject unreachable or forbidden targets. Publisher blocks and timeouts are
+    advisory in either mode.
 
     ``allow_private`` mirrors :func:`audit_source_health`: it defaults to ``False``
     so every real caller keeps the SSRF/loopback guard, and is only set ``True`` by
@@ -183,12 +187,10 @@ def validate_source_health(
     )
     issues = audit.issue_list
     if online:
-        issues = tuple(
-            issue
-            for issue in audit.issue_list
-            if issue.code in _STRICT_ONLINE_FATAL_CODES
-            or issue.code not in {"blocked", "unreachable_timeout"}
-        )
+        advisory = {"blocked", "unreachable_timeout"}
+        if not strict_online:
+            advisory.update(_STRICT_ONLINE_FATAL_CODES)
+        issues = tuple(issue for issue in issues if issue.code not in advisory)
     if issues:
         raise SourceHealthError(
             "scholarship source-health validation failed:\n  "
