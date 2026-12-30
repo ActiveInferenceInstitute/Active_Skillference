@@ -68,7 +68,8 @@ run `./gates.sh render` as described in the [manuscript rendering guide](docs/pu
 
 The archive release holds the frozen v1.0.0 deposit, byte-identical to the PDF at
 DOI `10.5281/zenodo.21865644` (MD5 `7e43004d…`).
-`scripts/fetch_release_assets.sh` restores that file at the repository root.
+`scripts/fetch_release_assets.sh` restores that file at the repository root using
+`curl` and verifies its SHA-256 with Python 3.
 
 **Versions.** Release metadata (`CITATION.cff`, `codemeta.json`, `.zenodo.json`,
 `pyproject.toml` and the manuscript config) names **v1.0.0**, published 2026-08-10, to
@@ -279,10 +280,11 @@ the live dependency-parity read — the page loads `/api/status?defer_live=1`, t
 checked parity — and large JSON responses are gzip-encoded on request. In the default
 local path it bootstraps one local SkillTree root/admin account, stores local-only secrets
 under ignored `.active_skillference_local/`, seeds `activeInference`, and exposes
-`/api/skilltree/token` as a server-side trusted-client bridge for the official
-`skills-client-js` learner display. Browser JavaScript never receives the admin password,
-client secret, or bearer token. Learner identity is the fixed local id `local-learner`;
-the dashboard's **Learn** buttons open local modular material records, while progress,
+`/api/skilltree/token` as a trusted-client bridge. The admin password and trusted-client
+secret stay on the server. Dashboard JavaScript and the official `skills-client-js`
+display receive a temporary learner bearer token in browser memory. Neither saves it
+to persistent browser storage. Learner identity is the fixed local id `local-learner`.
+The dashboard's **Learn** buttons open local modular material records, while progress,
 ranking, quiz completion, and self-reporting remain SkillTree-owned. Artifact-only mode
 still shows generated curriculum diagnostics, scholarship-health buckets, figure
 companion tables, and exact offline/local-auth/missing-material states without claiming

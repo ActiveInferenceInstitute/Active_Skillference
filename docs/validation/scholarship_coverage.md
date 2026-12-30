@@ -83,6 +83,13 @@ uv run python scripts/validate_scholarship_sources.py --online
 uv run python scripts/run_kernels.py
 ```
 
+The source validator always rejects missing bibliography entries, weak locators,
+and insufficiently specific roles. `--online` records reachability findings in
+`scholarship_source_health.json` for review. Add `--strict-online` to fail on
+dead links (including HTTP 404 and DNS errors) and forbidden destinations.
+Both modes block private targets before fetching them and report HTTP 403 and
+timeouts as advisories.
+
 Do not add a citation only to satisfy apparent coverage. The row's `role` should explain
 what the source actually supports in the manuscript, and frontier additions should be
 bound in `data/manuscript_claim_support.yaml` so the gap report can distinguish

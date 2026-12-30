@@ -11,6 +11,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 import pytest
+from werkzeug.wrappers import Response
 
 from src.kernels.examples import build_claim_registry
 from src.manuscript.claim_support import validate_claim_support
@@ -37,6 +38,7 @@ from src.scholarship.source_health import (
     validate_source_health,
     write_source_health_audit,
 )
+from src.scholarship.source_health_network import _url_error_status
 from src.scholarship.source_health_report import scholarship_source_health_network
 
 REPO = Path(__file__).resolve().parents[1]
@@ -616,8 +618,11 @@ sources:
     )
 
     assert manuscript_dir.exists()
-    with pytest.raises(SourceHealthError, match="weak_locator"):
-        validate_source_health(matrix_path, bib_path)
+    for online, strict in ((False, False), (True, False), (True, True)):
+        with pytest.raises(SourceHealthError, match="weak_locator"):
+            validate_source_health(
+                matrix_path, bib_path, online=online, strict_online=strict
+            )
 
 
 def test_role_is_claim_specific_requires_a_lane_relevant_token() -> None:
@@ -638,32 +643,46 @@ def test_role_is_claim_specific_requires_a_lane_relevant_token() -> None:
     )
 
 
+@pytest.mark.parametrize("strict", [False, True])
 def test_source_health_records_online_timeouts_without_crashing(
-    tmp_path: Path,
-    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path, httpserver, strict: bool
 ) -> None:
+    release = threading.Event()
+
+    def delayed_response(request) -> Response:
+        release.wait(timeout=2)
+        return Response(status=200)
+
+    httpserver.expect_request("/slow", method="HEAD").respond_with_handler(
+        delayed_response
+    )
     _manuscript_dir, matrix_path, bib_path = _write_fixture(
         tmp_path,
         manuscript="Claim [@known].",
         bib="@article{known,\n}\n",
-        matrix="""
-sources:
-  - key: known
-    lane: perception_as_inference
-    kind: primary
-    locator: url:https://example.invalid/source
-    role: Perception source supporting Bayesian inference framing.
-""",
+        matrix=_health_matrix(httpserver.url_for("/slow")),
     )
-
-    def _raise_timeout(*_args: object, **_kwargs: object) -> None:
-        raise TimeoutError("The read operation timed out")
-
-    monkeypatch.setattr(source_health.urllib.request, "urlopen", _raise_timeout)
-    audit = audit_source_health(matrix_path, bib_path, online=True, timeout=0.01)
+    try:
+        audit = validate_source_health(
+            matrix_path,
+            bib_path,
+            online=True,
+            strict_online=strict,
+            timeout=0.05,
+            allow_private=True,
+        )
+    finally:
+        release.set()
 
     assert audit.online_results["known"] == "timeout:read"
-    assert any("unreachable" in issue for issue in audit.issues())
+    assert [issue.code for issue in audit.issue_list] == ["unreachable_timeout"]
+
+
+def test_wrapped_socket_timeout_is_distinct_from_a_failed_lookup() -> None:
+    assert _url_error_status(urllib.error.URLError(TimeoutError())) == "timeout:socket"
+    assert _url_error_status(urllib.error.URLError("no route")) == "url_error:no route"
+    blocked = "blocked_url:private_address"
+    assert _url_error_status(urllib.error.URLError(blocked)) == blocked
 
 
 def test_source_health_strict_online_rejects_404_but_tolerates_403(
@@ -688,7 +707,7 @@ def test_source_health_strict_online_rejects_404_but_tolerates_403(
         bib="@article{known,\n}\n",
         matrix=_health_matrix(httpserver.url_for("/dead")),
     )
-    dead_audit = audit_source_health(
+    dead_audit = validate_source_health(
         dead_matrix, dead_bib, online=True, timeout=5.0, allow_private=True
     )
     assert dead_audit.online_results["known"] == "http_error:404"
@@ -780,7 +799,7 @@ sources:
     role: Perception source supporting Bayesian inference framing.
 """,
         )
-        audit = audit_source_health(matrix_path, bib_path, online=True, timeout=0.1)
+        audit = validate_source_health(matrix_path, bib_path, online=True, timeout=0.1)
     finally:
         server.shutdown()
         server.server_close()

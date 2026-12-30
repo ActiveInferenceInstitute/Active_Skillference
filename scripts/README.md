@@ -452,6 +452,7 @@ Large files that should not be cloned with the source live in a GitHub release; 
 is the v1.0.0 PDF exactly as deposited on Zenodo (release `archive-v1.0.0`). The script reads
 `release-manifest.tsv` (`asset`, `bytes`, `sha256`, `path`), skips files already present with
 the right digest, downloads the rest with `curl`, and refuses any file whose SHA-256 differs.
+It uses the Python 3 standard library for both checks on macOS and Linux.
 The restored files are gitignored.
 
 ### `render_manuscript.py`

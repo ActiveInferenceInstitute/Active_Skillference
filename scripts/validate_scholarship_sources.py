@@ -24,12 +24,12 @@ def main() -> int:
     parser.add_argument(
         "--online",
         action="store_true",
-        help="also attempt DOI/URL reachability checks and record statuses",
+        help="record advisory DOI/URL reachability results alongside metadata checks",
     )
     parser.add_argument(
         "--strict-online",
         action="store_true",
-        help="fail on hard online reachability errors while tolerating 403 and timeout",
+        help="fail on unreachable or forbidden targets while tolerating 403 and timeout",
     )
     parser.add_argument(
         "--timeout",
@@ -64,7 +64,8 @@ def main() -> int:
     )
     print(
         "scholarship source-health valid: "
-        f"{audit.source_count} sources, online={audit.checked_online}"
+        f"{audit.source_count} sources, online={audit.checked_online}, "
+        f"strict_online={args.strict_online}, advisories={len(audit.issue_list)}"
     )
     print(str(out))
     return 0
