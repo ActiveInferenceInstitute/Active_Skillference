@@ -103,6 +103,31 @@ def test_skill_rejects_non_positive_points() -> None:
         )
 
 
+def test_skill_rejects_bool_counts() -> None:
+    with pytest.raises(CurriculumError, match="point_increment"):
+        Skill(
+            "ok",
+            "N",
+            Stratum.MATH_FOUNDATIONS,
+            "o",
+            "d",
+            (),
+            (_q(),),
+            point_increment=True,
+        )
+    with pytest.raises(CurriculumError, match="num_perform_to_completion"):
+        Skill(
+            "ok",
+            "N",
+            Stratum.MATH_FOUNDATIONS,
+            "o",
+            "d",
+            (),
+            (_q(),),
+            num_perform_to_completion=True,
+        )
+
+
 def test_claim_tokens_parsed_from_description() -> None:
     skill = Skill(
         "ok",

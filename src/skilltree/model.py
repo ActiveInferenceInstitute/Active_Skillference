@@ -65,13 +65,16 @@ class SkillTreeSkill:
                 f"skill {self.skill_id} selfReportingType "
                 f"{self.self_reporting_type!r} invalid (expected one of {_VALID_SELF_REPORTING})"
             )
-        if self.point_increment <= 0:
+        if type(self.point_increment) is not int or self.point_increment <= 0:
             raise SkillTreeModelError(
-                f"skill {self.skill_id} pointIncrement must be positive"
+                f"skill {self.skill_id} pointIncrement must be a positive integer"
             )
-        if self.num_perform_to_completion <= 0:
+        if (
+            type(self.num_perform_to_completion) is not int
+            or self.num_perform_to_completion <= 0
+        ):
             raise SkillTreeModelError(
-                f"skill {self.skill_id} numPerformToCompletion must be positive"
+                f"skill {self.skill_id} numPerformToCompletion must be a positive integer"
             )
 
     def to_dict(self) -> dict[str, Any]:
@@ -221,9 +224,12 @@ class Quiz:
             raise SkillTreeModelError("quizId must be non-empty")
         if not self.name.strip():
             raise SkillTreeModelError(f"quiz {self.quiz_id} must have a name")
-        if not 1 <= self.passing_percent <= 100:
+        if (
+            type(self.passing_percent) is not int
+            or not 1 <= self.passing_percent <= 100
+        ):
             raise SkillTreeModelError(
-                f"quiz {self.quiz_id} passingPercent must be in 1..100"
+                f"quiz {self.quiz_id} passingPercent must be an integer in 1..100"
             )
 
     def to_dict(self) -> dict[str, Any]:

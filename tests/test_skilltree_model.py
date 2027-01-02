@@ -77,6 +77,19 @@ def test_skill_nonpositive_perform_count_raises() -> None:
         SkillTreeSkill(skill_id="s1", name="Skill", num_perform_to_completion=0)
 
 
+def test_skill_bool_counts_are_not_integers() -> None:
+    """bool is a subclass of int, but content export requires type(count) is int."""
+    with pytest.raises(SkillTreeModelError, match="pointIncrement"):
+        SkillTreeSkill(skill_id="s1", name="Skill", point_increment=True)
+    with pytest.raises(SkillTreeModelError, match="numPerformToCompletion"):
+        SkillTreeSkill(skill_id="s1", name="Skill", num_perform_to_completion=True)
+
+
+def test_quiz_bool_passing_percent_raises() -> None:
+    with pytest.raises(SkillTreeModelError, match="passingPercent"):
+        Quiz(quiz_id="q1", name="Quiz", passing_percent=True)
+
+
 def test_skill_empty_id_and_name_raise() -> None:
     with pytest.raises(SkillTreeModelError, match="skillId"):
         SkillTreeSkill(skill_id="  ", name="x")
