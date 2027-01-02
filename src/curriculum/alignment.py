@@ -399,7 +399,7 @@ def _validate_quiz(
             )
         )
     passing_percent = quiz.get("passingPercent")
-    if not isinstance(passing_percent, int) or not 1 <= passing_percent <= 100:
+    if type(passing_percent) is not int or not 1 <= passing_percent <= 100:
         issues.append(
             CourseAlignmentIssue(
                 "quiz-passing-percent",

@@ -138,13 +138,16 @@ class Skill:
             raise CurriculumError(
                 f"skill {self.skill_id} self_reporting_type {self.self_reporting_type!r} invalid"
             )
-        if self.point_increment <= 0:
+        if type(self.point_increment) is not int or self.point_increment <= 0:
             raise CurriculumError(
-                f"skill {self.skill_id} point_increment must be positive"
+                f"skill {self.skill_id} point_increment must be a positive integer"
             )
-        if self.num_perform_to_completion <= 0:
+        if (
+            type(self.num_perform_to_completion) is not int
+            or self.num_perform_to_completion <= 0
+        ):
             raise CurriculumError(
-                f"skill {self.skill_id} num_perform_to_completion must be positive"
+                f"skill {self.skill_id} num_perform_to_completion must be a positive integer"
             )
 
     def claim_tokens(self) -> set[str]:
