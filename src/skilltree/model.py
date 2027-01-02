@@ -224,7 +224,10 @@ class Quiz:
             raise SkillTreeModelError("quizId must be non-empty")
         if not self.name.strip():
             raise SkillTreeModelError(f"quiz {self.quiz_id} must have a name")
-        if type(self.passing_percent) is not int or not 1 <= self.passing_percent <= 100:
+        if (
+            type(self.passing_percent) is not int
+            or not 1 <= self.passing_percent <= 100
+        ):
             raise SkillTreeModelError(
                 f"quiz {self.quiz_id} passingPercent must be an integer in 1..100"
             )
